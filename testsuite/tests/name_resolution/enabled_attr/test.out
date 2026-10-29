@@ -34,4 +34,130 @@ Expr: <Id "Enabled" test.adb:12:26-12:33>
   expected type: None
 
 
+Analyzing entity_operand.adb
+############################
+
+Resolving xrefs for node <PragmaNode entity_operand.adb:9:4-9:49>
+*****************************************************************
+
+Expr: <Id "Assert" entity_operand.adb:9:11-9:17>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <AttributeRef entity_operand.adb:9:19-9:47>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Container_Checks" entity_operand.adb:9:19-9:35>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Enabled" entity_operand.adb:9:36-9:43>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "X" entity_operand.adb:9:45-9:46>
+  references:    <DefiningName "X" entity_operand.adb:7:4-7:5>
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <PragmaNode entity_operand.adb:12:4-12:51>
+*******************************************************************
+
+Expr: <Id "Assert" entity_operand.adb:12:11-12:17>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <AttributeRef entity_operand.adb:12:19-12:49>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Container_Checks" entity_operand.adb:12:19-12:35>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Enabled" entity_operand.adb:12:36-12:43>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <DottedName entity_operand.adb:12:45-12:48>
+  references:    <DefiningName "T" entity_operand.adb:3:12-3:13>
+  type:          None
+  expected type: None
+Expr: <Id "P" entity_operand.adb:12:45-12:46>
+  references:    <DefiningName "P" entity_operand.adb:2:12-2:13>
+  type:          None
+  expected type: None
+Expr: <Id "T" entity_operand.adb:12:47-12:48>
+  references:    <DefiningName "T" entity_operand.adb:3:12-3:13>
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <PragmaNode entity_operand.adb:16:4-16:56>
+*******************************************************************
+
+Expr: <Id "Assert" entity_operand.adb:16:11-16:17>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <AttributeRef entity_operand.adb:16:19-16:54>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Container_Checks" entity_operand.adb:16:19-16:35>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Enabled" entity_operand.adb:16:36-16:43>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <DottedName entity_operand.adb:16:45-16:53>
+  references:    <DefiningName "Action" entity_operand.adb:4:17-4:23>
+  type:          None
+  expected type: None
+Expr: <Id "P" entity_operand.adb:16:45-16:46>
+  references:    <DefiningName "P" entity_operand.adb:2:12-2:13>
+  type:          None
+  expected type: None
+Expr: <Id "Action" entity_operand.adb:16:47-16:53>
+  references:    <DefiningName "Action" entity_operand.adb:4:17-4:23>
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <PragmaNode entity_operand.adb:19:4-19:49>
+*******************************************************************
+
+Expr: <Id "Assert" entity_operand.adb:19:11-19:17>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <AttributeRef entity_operand.adb:19:19-19:47>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Container_Checks" entity_operand.adb:19:19-19:35>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Enabled" entity_operand.adb:19:36-19:43>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "P" entity_operand.adb:19:45-19:46>
+  references:    <DefiningName "P" entity_operand.adb:2:12-2:13>
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <PragmaNode entity_operand.adb:23:4-23:62>
+*******************************************************************
+
+entity_operand.adb:23:45: error: cannot find name 'Missing_Entity'
+23 |    pragma Assert (Container_Checks'Enabled (Missing_Entity));
+   |                                             ^^^^^^^^^^^^^^
+
+
+Expected name resolution failure for node <PragmaNode entity_operand.adb:23:4-23:62>
+
+
 Done.

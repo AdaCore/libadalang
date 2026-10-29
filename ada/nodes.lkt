@@ -18695,12 +18695,18 @@ class AttributeRef: Name {
                 | s"Passed_By_Reference"
         then
             self.prefix.sub_equation() %and node.type_var() <- node.bool_type()
-        # In the case of the ``Enabled`` attribute, the prefix is supposed
-        # to be a check name, so it's not even an entity that has source
-        # existence. In that case, we just bind the type of the expr to
-        # bool.
-
-        elif rel_name == s"Enabled" then node.type_var() <- node.bool_type()
+        # Enabled's prefix is a check name, not a source entity. Only its
+        # optional entity-name operand needs resolution.
+        elif rel_name == s"Enabled"
+        then
+            node.type_var() <- node.bool_type()
+            %and self.arg.do(
+                (arg) => arg.as[Name].do(
+                    (name) => name.xref_no_overloading(),
+                    default_val=%false
+                ),
+                default_val=%true
+            )
         elif
             rel_name in s"Width"
                 | s"Component_Size"
@@ -21976,6 +21982,7 @@ class Identifier: BaseId implements TokenNode {
     # from cursor indexing during resolution.
     fun parses_single_attr_operand(): Bool =
         node.symbol in s"At"
+            | s"Enabled"
             | s"First"
             | s"Last"
             | s"Range"

@@ -19548,34 +19548,41 @@ class CallExpr: Name {
         elif self.name is AttributeRef
         then
             self.name.resolve_names_internal(false).do(
-                (_) =>
-                self.all_args_xref_equation(root)
-                %and self.name.type_val().as[BaseTypeDecl].do(
-                    (typ) =>
-                        # Indexing an attribute result has no object
-                        # declaration to supply the indexing context.
-                        (
-                            if typ.implicitly_derefed_type()?.has_ud_indexing()
-                            then node.ref_var()
-                                <- self.name.ref_var().get_value()
-                            else %true
-                        )
-                        %and self.parent_name_equation(typ, root),
-                    default_val={
-                        bind logic_context =
-                            LogicContext(
-                                ref_node=self.name,
-                                decl_node=self.name.ref_var().get_value()
-                            );
+                (_) => self.loop_entry_loop_name().do(
+                    (loop_name) =>
+                    self.loop_entry_loop_name_equation(loop_name, root),
+                    default_val=(
+                        self.all_args_xref_equation(root)
+                        %and self.name.type_val().as[BaseTypeDecl].do(
+                            (typ) =>
+                                # Indexing an attribute result has no object
+                                # declaration to supply the indexing context.
+                                (
+                                    if typ.implicitly_derefed_type()
+                                        ?.has_ud_indexing()
+                                    then node.ref_var()
+                                        <- self.name.ref_var().get_value()
+                                    else %true
+                                )
+                                %and self.parent_name_equation(typ, root),
+                            default_val={
+                                bind logic_context =
+                                    LogicContext(
+                                        ref_node=self.name,
+                                        decl_node=self.name.ref_var()
+                                            .get_value()
+                                    );
 
-                        # If the attribute has no type, it must necessarily
-                        # reference a subprogram. Therefore, handle the rest as
-                        # if it was an entity call.
-                        self.entity_equation(
-                            self.name.ref_var().get_value().as![BasicDecl],
-                            root
+                                # An attribute without a type references a
+                                # subprogram, so handle it as an entity call.
+                                self.entity_equation(
+                                    self.name.ref_var().get_value()
+                                        .as![BasicDecl],
+                                    root
+                                )
+                            }
                         )
-                    }
+                    )
                 ),
                 default_val=%false
             )
@@ -19646,6 +19653,48 @@ class CallExpr: Name {
             default_val=%false
         )
         else %false
+
+    |" A Loop_Entry suffix can select a named loop or index the saved value.
+    |" Return its identifier if it resolves to a named loop, or null otherwise
+    |" so that resolution can try ordinary indexing.
+    @with_dynvars(env)
+    fun loop_entry_loop_name(): Entity[Identifier] =
+        # Look up a possible loop name without resolving it as an expression
+        if self.name.as[AttributeRef].do(
+            (ar) => ar.attribute.name_is(s"Loop_Entry")
+        ) and self.params().length() == 1
+        then self.params().at(0).expr().as[Identifier].do(
+            (id) =>
+            if id.env_get_first_visible(
+                env,
+                lookup_type=LookupKind.recursive,
+                from_node=id.node.origin_node()
+            ).as[NamedStmtDecl]?.parent.as[NamedStmt]?.stmt is BaseLoopStmt
+            then id
+            else null[Entity[Identifier]]
+        )
+        else null[Entity[Identifier]]
+
+    |" Resolve a Loop_Entry suffix selecting the loop named by ``loop_name``,
+    |" then resolve any indexing or selection on the resulting entry value.
+    |" ``loop_name`` must be the non-null result of ``loop_entry_loop_name``.
+    @with_dynvars(env, origin, entry_point)
+    fun loop_entry_loop_name_equation(
+        loop_name: Entity[Identifier],
+        root: Name
+    ): Equation =
+        self.name.type_val().as[BaseTypeDecl].do(
+            (typ) =>
+                loop_name.xref_no_overloading()
+                %and node.type_var() <- typ
+                %and self.parent_name(root).do(
+                    (pn) =>
+                    pn.all_args_xref_equation(root)
+                    %and pn.parent_name_equation(typ, root),
+                    default_val=%true
+                ),
+            default_val=%false
+        )
 
     |" Construct an equation verifying if self is conformant to the type
     |" designator passed in parameter.

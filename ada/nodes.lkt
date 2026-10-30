@@ -18760,12 +18760,25 @@ class AttributeRef: Name {
         then
             self.prefix.sub_equation()
             %and node.universal_int_bind(node.type_var())
-        elif rel_name in s"External_Tag" | s"Type_Key"
+        elif
+            rel_name in s"External_Tag"
+                | s"Type_Key"
+                | s"Universal_Literal_String"
         then
             self.prefix.sub_equation()
             %and node.type_var() <- node.std_string_type()
-        elif rel_name == s"Target_Name"
+        elif rel_name in s"Target_Name" | s"Compiler_Version"
         then node.type_var() <- node.std_string_type()
+        elif rel_name in s"Version" | s"Body_Version"
+        then self.version_equation()
+        elif rel_name == s"Elaborated"
+        then
+            self.prefix.xref_no_overloading()
+            %and node.type_var() <- node.bool_type()
+        elif rel_name == s"Partition_ID"
+        then
+            self.prefix.xref_no_overloading()
+            %and node.universal_int_bind(node.type_var())
         elif rel_name == s"Storage_Pool" then self.storage_pool_equation()
         elif
             rel_name in s"Bit_Order"
@@ -18815,6 +18828,20 @@ class AttributeRef: Name {
     fun attribute_subprogram_equation(): Equation =
         self.prefix.xref_type_equation()
         %and node.ref_var() <- self.attribute_subprogram()
+
+    |" Equation for the Version and Body_Version attributes.
+    @with_dynvars(env, origin, entry_point)
+    fun version_equation(): Equation =
+        # The prefix denotes a program unit, including subprograms that
+        # require parameters, so resolve it without calling it.
+        self.prefix.xref_no_overloading()
+        %and node.type_var() <- self.get_unit_root_decl(
+            [s"System", s"Version_Control"],
+            AnalysisUnitKind.unit_specification
+        )
+        ?.children_env
+        .get_first(s"Version_String", lookup=LookupKind.flat)
+        .as[BaseTypeDecl]
 
     |" Implementation of the Type_Class attribute, provided for compatibility
     |" with DEC 83.

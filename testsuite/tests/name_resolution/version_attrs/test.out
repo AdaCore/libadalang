@@ -1,0 +1,121 @@
+Analyzing test.adb
+##################
+
+Resolving xrefs for node <ObjectDecl ["Compiler_Version"] test.adb:7:4-7:68>
+****************************************************************************
+
+Expr: <Id "String" test.adb:7:32-7:38>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:7:42-7:67>
+  references:    None
+  type:          <ConcreteTypeDecl ["String"] in Standard>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <Id "Standard" test.adb:7:42-7:50>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Compiler_Version" test.adb:7:51-7:67>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Package_Version"] test.adb:10:4-10:61>
+*****************************************************************************
+
+Expr: <Id "String" test.adb:10:31-10:37>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:10:41-10:60>
+  references:    None
+  type:          <SubtypeDecl ["Version_String"] s-vercon.ads:41:4-41:46>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <DottedName test.adb:10:41-10:52>
+  references:    <DefiningName "Ada.Streams" a-stream.ads:36:9-36:20>
+  type:          None
+  expected type: None
+Expr: <Id "Ada" test.adb:10:41-10:44>
+  references:    <DefiningName "Ada" ada.ads:18:9-18:12>
+  type:          None
+  expected type: None
+Expr: <Id "Streams" test.adb:10:45-10:52>
+  references:    <DefiningName "Ada.Streams" a-stream.ads:36:9-36:20>
+  type:          None
+  expected type: None
+Expr: <Id "Version" test.adb:10:53-10:60>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Package_Body_Version"] test.adb:13:4-13:71>
+**********************************************************************************
+
+Expr: <Id "String" test.adb:13:36-13:42>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:13:46-13:70>
+  references:    None
+  type:          <SubtypeDecl ["Version_String"] s-vercon.ads:41:4-41:46>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <DottedName test.adb:13:46-13:57>
+  references:    <DefiningName "Ada.Streams" a-stream.ads:36:9-36:20>
+  type:          None
+  expected type: None
+Expr: <Id "Ada" test.adb:13:46-13:49>
+  references:    <DefiningName "Ada" ada.ads:18:9-18:12>
+  type:          None
+  expected type: None
+Expr: <Id "Streams" test.adb:13:50-13:57>
+  references:    <DefiningName "Ada.Streams" a-stream.ads:36:9-36:20>
+  type:          None
+  expected type: None
+Expr: <Id "Body_Version" test.adb:13:58-13:70>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Function_Version"] test.adb:17:4-17:54>
+******************************************************************************
+
+Expr: <Id "String" test.adb:17:32-17:38>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:17:42-17:53>
+  references:    None
+  type:          <SubtypeDecl ["Version_String"] s-vercon.ads:41:4-41:46>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <Id "Fun" test.adb:17:42-17:45>
+  references:    <DefiningName "Fun" test.adb:4:13-4:16>
+  type:          None
+  expected type: None
+Expr: <Id "Version" test.adb:17:46-17:53>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Procedure_Body_Version"] test.adb:20:4-20:66>
+************************************************************************************
+
+Expr: <Id "String" test.adb:20:38-20:44>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:20:48-20:65>
+  references:    None
+  type:          <SubtypeDecl ["Version_String"] s-vercon.ads:41:4-41:46>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <Id "Proc" test.adb:20:48-20:52>
+  references:    <DefiningName "Proc" test.adb:5:14-5:18>
+  type:          None
+  expected type: None
+Expr: <Id "Body_Version" test.adb:20:53-20:65>
+  references:    None
+  type:          None
+  expected type: None
+
+
+Done.

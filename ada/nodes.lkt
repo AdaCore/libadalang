@@ -18645,6 +18645,7 @@ class AttributeRef: Name {
                 | s"Max_Alignment_For_Allocation"
                 | s"Aft"
                 | s"Object_Size"
+                | s"Machine_Size"
                 | s"Value_Size"
                 | s"Storage_Size"
                 | s"Scale" then self.subtype_attr_equation()
@@ -18659,10 +18660,14 @@ class AttributeRef: Name {
         elif rel_name == s"Wide_Wide_Image"
         then self.image_equation(node.std_wide_wide_string_type())
         elif rel_name == s"Enum_Rep" then self.enum_rep_equation()
-        elif rel_name in s"Invalid_Value" | s"First_Valid" | s"Last_Valid"
+        elif
+            rel_name in s"Invalid_Value"
+                | s"First_Valid"
+                | s"Last_Valid"
+                | s"Null_Parameter"
         then self.self_type_equation()
         elif rel_name == s"Identity" then self.identity_equation()
-        elif rel_name in s"Address" | s"Code_Address"
+        elif rel_name in s"Address" | s"Code_Address" | s"Pool_Address"
         then self.address_equation()
         elif
             rel_name in s"Small"
@@ -18699,6 +18704,8 @@ class AttributeRef: Name {
                 | s"Signed_Zeros"
                 | s"Fast_Math"
                 | s"Passed_By_Reference"
+                | s"Atomic_Always_Lock_Free"
+                | s"Unsigned_Base_Range"
         then
             self.prefix.sub_equation() %and node.type_var() <- node.bool_type()
         # Enabled's prefix is a check name, not a source entity. Only its
@@ -18715,8 +18722,12 @@ class AttributeRef: Name {
             )
         elif
             rel_name in s"Width"
+                | s"Wide_Width"
+                | s"Wide_Wide_Width"
                 | s"Component_Size"
                 | s"Position"
+                | s"Bit"
+                | s"Bit_Position"
                 | s"Mantissa"
                 | s"Model_Mantissa"
                 | s"Machine_Mantissa"
@@ -18743,6 +18754,8 @@ class AttributeRef: Name {
                 | s"Small_Denominator"
                 | s"Machine_Emin"
                 | s"Machine_Emax"
+                | s"Emax"
+                | s"Safe_Emax"
                 | s"Model_Emin"
         then
             self.prefix.sub_equation()

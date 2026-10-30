@@ -1,0 +1,147 @@
+Analyzing test.adb
+##################
+
+Resolving xrefs for node <ObjectDecl ["First"] test.adb:7:4-7:57>
+*****************************************************************
+
+Expr: <DottedName test.adb:7:12-7:26>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "System" test.adb:7:12-7:18>
+  references:    <DefiningName "System" system.ads:37:9-37:15>
+  type:          None
+  expected type: None
+Expr: <Id "Address" test.adb:7:19-7:26>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <CallExpr test.adb:7:30-7:56>
+  references:    <SyntheticDefiningName "ref" system.ads:67:4-68:38>
+  type:          <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+  expected type: <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+Expr: <AttributeRef test.adb:7:30-7:48>
+  references:    <SyntheticDefiningName "ref" system.ads:67:4-68:38>
+  type:          None
+  expected type: None
+Expr: <DottedName test.adb:7:30-7:44>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "System" test.adb:7:30-7:36>
+  references:    <DefiningName "System" system.ads:37:9-37:15>
+  type:          None
+  expected type: None
+Expr: <Id "Address" test.adb:7:37-7:44>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "Ref" test.adb:7:45-7:48>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Value" test.adb:7:50-7:55>
+  references:    <DefiningName "Value" test.adb:5:4-5:9>
+  type:          <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+  expected type: <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+
+Resolving xrefs for node <SubpRenamingDecl ["Convert"] test.adb:10:4-11:33>
+***************************************************************************
+
+Expr: <AttributeRef test.adb:11:14-11:32>
+  references:    <SyntheticDefiningName "ref" system.ads:67:4-68:38>
+  type:          None
+  expected type: None
+Expr: <DottedName test.adb:11:14-11:28>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "System" test.adb:11:14-11:20>
+  references:    <DefiningName "System" system.ads:37:9-37:15>
+  type:          None
+  expected type: None
+Expr: <Id "Address" test.adb:11:21-11:28>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "Ref" test.adb:11:29-11:32>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <GenericPackageInstantiation ["Instance"] test.adb:20:4-20:61>
+***************************************************************************************
+
+Expr: <Id "Conversions" test.adb:20:28-20:39>
+  references:    <DefiningName "Conversions" test.adb:16:12-16:23>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:20:41-20:59>
+  references:    <SyntheticDefiningName "ref" system.ads:67:4-68:38>
+  type:          None
+  expected type: None
+Expr: <DottedName test.adb:20:41-20:55>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "System" test.adb:20:41-20:47>
+  references:    <DefiningName "System" system.ads:37:9-37:15>
+  type:          None
+  expected type: None
+Expr: <Id "Address" test.adb:20:48-20:55>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "Ref" test.adb:20:56-20:59>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Third"] test.adb:23:4-23:51>
+*******************************************************************
+
+Expr: <DottedName test.adb:23:12-23:26>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "System" test.adb:23:12-23:18>
+  references:    <DefiningName "System" system.ads:37:9-37:15>
+  type:          None
+  expected type: None
+Expr: <Id "Address" test.adb:23:19-23:26>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <CallExpr test.adb:23:30-23:50>
+  references:    <| DefiningName "Convert" test.adb:17:16-17:23 [test.adb:20:4] |>
+  type:          <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+  expected type: <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+Expr: <DottedName test.adb:23:30-23:46>
+  references:    <| DefiningName "Convert" test.adb:17:16-17:23 [test.adb:20:4] |>
+  type:          <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+  expected type: None
+Expr: <Id "Instance" test.adb:23:30-23:38>
+  references:    <DefiningName "Instance" test.adb:20:12-20:20>
+  type:          None
+  expected type: None
+Expr: <Id "Convert" test.adb:23:39-23:46>
+  references:    <| DefiningName "Convert" test.adb:17:16-17:23 [test.adb:20:4] |>
+  type:          <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+  expected type: None
+Expr: <Int test.adb:23:48-23:49>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+
+Resolving xrefs for node <ObjectDecl ["Bad"] test.adb:27:4-27:69>
+*****************************************************************
+
+test.adb:27:48: error: expected 'universal integer', got 'Address'
+27 |    Bad : System.Address := System.Address'Ref (System.Null_Address);
+   |                                                ^^^^^^^^^^^^^^^^^^^
+
+
+Expected name resolution failure for node <ObjectDecl ["Bad"] test.adb:27:4-27:69>
+
+
+Done.

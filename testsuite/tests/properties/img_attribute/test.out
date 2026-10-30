@@ -1,0 +1,59 @@
+Working on node <ObjectDecl ["Image"] test.adb:5:4-5:28>
+========================================================
+
+Set 'attr' to 'node.f_default_expr'
+Result: <AttributeRef test.adb:5:22-5:27>
+
+Eval 'attr.p_is_call'
+Result: True
+
+Set 'decl' to 'attr.p_referenced_decl()'
+Result: <SyntheticSubpDecl ["img"] in Standard>
+
+Eval 'attr.p_called_subp_spec == decl.p_subp_spec_or_null()'
+Result: True
+
+Eval 'attr.p_is_prefix_call'
+Result: False
+
+Eval 'attr.p_call_params'
+Result: []
+
+Working on node <ObjectDecl ["Initial"] test.adb:14:4-14:37>
+============================================================
+
+Eval 'node.f_default_expr.p_is_call'
+Result: False
+
+Eval 'node.f_default_expr.f_name.p_is_call'
+Result: True
+
+Eval 'node.f_default_expr.f_name.p_call_params'
+Result: []
+
+Working on node <SubpRenamingDecl ["Render"] test.adb:20:4-20:52>
+=================================================================
+
+Eval 'node.f_renames.f_renamed_object.p_is_call'
+Result: False
+
+Eval 'node.f_renames.f_renamed_object.p_referenced_decl() == decl'
+Result: True
+
+Working on node <ConcreteFormalSubpDecl ["Op"] test.adb:25:12-25:47>
+====================================================================
+
+Eval 'node.find(lal.AttributeRef).p_is_call'
+Result: False
+
+Working on node <GenericPackageInstantiation ["Instance"] test.adb:31:4-31:38>
+==============================================================================
+
+Eval 'node.f_params[0].f_r_expr.p_is_call'
+Result: False
+
+Working on node <GenericPackageInstantiation ["Object_Instance"] test.adb:40:4-40:45>
+=====================================================================================
+
+Eval 'node.f_params[0].f_r_expr.p_is_call'
+Result: True

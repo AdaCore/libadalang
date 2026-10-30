@@ -262,9 +262,15 @@ package body Libadalang.Expr_Eval is
       --  operations which are handled by the `Eval_Rel_Op` helper, and
       --  concatenations which are handled by `Eval_Concat_Op`).
 
+      function Attribute_Dimension (AR : LAL.Attribute_Ref) return Positive;
+      --  Evaluate the dimension operand, defaulting to the first dimension
+      --  when AR.F_Arg is null.
+
       function Eval_Range_Attr
-        (D : LAL.Ada_Node; A : Range_Attr) return Eval_Result;
-      --  Helper to evaluate a 'First or 'Last attribute reference
+        (D         : LAL.Ada_Node;
+         A         : Range_Attr;
+         Dimension : Positive := 1) return Eval_Result;
+      --  Evaluate a bound for the selected array dimension
 
       function Eval_Val_For_Enum
         (Attr_Name : String;
@@ -819,12 +825,40 @@ package body Libadalang.Expr_Eval is
          return Eval_Range_Attr (Typ.As_Ada_Node, A);
       end Signed_Int_Base_Range;
 
+      -------------------------
+      -- Attribute_Dimension --
+      -------------------------
+
+      function Attribute_Dimension (AR : LAL.Attribute_Ref) return Positive is
+      begin
+         if AR.F_Arg.Is_Null then
+            return 1;
+         elsif not AR.F_Arg.P_Is_Static_Expr then
+            raise Property_Error with "Array dimension must be static";
+         end if;
+
+         declare
+            Value : constant Eval_Result := Expr_Eval (AR.F_Arg);
+         begin
+            if Value.Kind /= Int then
+               raise Property_Error with "Array dimension must be an integer";
+            elsif Value.Int_Result < 1 then
+               raise Property_Error with "Array dimension must be positive";
+            end if;
+
+            return Positive (To_Integer (Value.Int_Result));
+         end;
+      end Attribute_Dimension;
+
       ---------------------
       -- Eval_Range_Attr --
       ---------------------
 
       function Eval_Range_Attr
-        (D : LAL.Ada_Node; A : Range_Attr) return Eval_Result is
+        (D         : LAL.Ada_Node;
+         A         : Range_Attr;
+         Dimension : Positive := 1) return Eval_Result
+      is
       begin
          if D.Is_Null then
             raise Property_Error with "Cannot resolve attribute prefix";
@@ -833,11 +867,11 @@ package body Libadalang.Expr_Eval is
          case D.Kind is
          when Ada_Type_Decl =>
             return Eval_Range_Attr
-              (D.As_Type_Decl.F_Type_Def.As_Ada_Node, A);
+              (D.As_Type_Decl.F_Type_Def.As_Ada_Node, A, Dimension);
 
          when Ada_Subtype_Decl =>
             return Eval_Range_Attr
-              (D.As_Subtype_Decl.F_Subtype.As_Ada_Node, A);
+              (D.As_Subtype_Decl.F_Subtype.As_Ada_Node, A, Dimension);
 
          when Ada_Discrete_Base_Subtype_Decl =>
             --  'Base denotes the base range of the type, computed from the
@@ -858,13 +892,13 @@ package body Libadalang.Expr_Eval is
                then
                   return Signed_Int_Base_Range (Root, A);
                else
-                  return Eval_Range_Attr (Root.As_Ada_Node, A);
+                  return Eval_Range_Attr (Root.As_Ada_Node, A, Dimension);
                end if;
             end;
 
          when Ada_Anonymous_Type =>
             return Eval_Range_Attr
-              (D.As_Anonymous_Type.F_Type_Decl.As_Ada_Node, A);
+              (D.As_Anonymous_Type.F_Type_Decl.As_Ada_Node, A, Dimension);
 
          when Ada_Subtype_Indication =>
             declare
@@ -873,10 +907,10 @@ package body Libadalang.Expr_Eval is
             begin
                if SI.F_Constraint.Is_Null then
                   return Eval_Range_Attr
-                    (SI.P_Designated_Type_Decl.As_Ada_Node, A);
+                    (SI.P_Designated_Type_Decl.As_Ada_Node, A, Dimension);
                else
                   return Eval_Range_Attr
-                    (SI.F_Constraint.As_Ada_Node, A);
+                    (SI.F_Constraint.As_Ada_Node, A, Dimension);
                end if;
             end;
 
@@ -916,7 +950,7 @@ package body Libadalang.Expr_Eval is
                end;
             elsif D.Kind in Ada_Name then
                return Eval_Range_Attr
-                 (D.As_Name.P_Referenced_Decl.As_Ada_Node, A);
+                 (D.As_Name.P_Referenced_Decl.As_Ada_Node, A, Dimension);
             else
                raise Property_Error with
                  "Cannot eval " & A'Image & " on " & D.Kind'Image;
@@ -924,12 +958,20 @@ package body Libadalang.Expr_Eval is
 
          when Ada_Range_Constraint =>
             return Eval_Range_Attr
-              (D.As_Range_Constraint.F_Range.F_Range.As_Ada_Node, A);
+              (D.As_Range_Constraint.F_Range.F_Range.As_Ada_Node,
+               A, Dimension);
 
          when Ada_Composite_Constraint =>
+            if Dimension > D.As_Composite_Constraint
+                             .F_Constraints.Children_Count
+            then
+               raise Property_Error with
+                 "Array does not have" & Dimension'Image & " dimensions";
+            end if;
+
             return Eval_Range_Attr
               (D.As_Composite_Constraint
-               .F_Constraints.Child (1)
+               .F_Constraints.Child (Dimension)
                .As_Composite_Constraint_Assoc.F_Constraint_Expr,
                A);
 
@@ -947,11 +989,12 @@ package body Libadalang.Expr_Eval is
                      then D.Parent.As_Base_Type_Decl.P_Base_Type.As_Ada_Node
                      else Cst.As_Ada_Node);
                begin
-                  return Eval_Range_Attr (Target, A);
+                  return Eval_Range_Attr (Target, A, Dimension);
                end;
             when Ada_Signed_Int_Type_Def =>
                return Eval_Range_Attr
-                 (D.As_Signed_Int_Type_Def.F_Range.F_Range.As_Ada_Node, A);
+                 (D.As_Signed_Int_Type_Def.F_Range.F_Range.As_Ada_Node,
+                  A, Dimension);
             when Ada_Mod_Int_Type_Def =>
                --  A modular type covers 0 .. modulus - 1, and its base range
                --  is the same (no widening).
@@ -1056,13 +1099,14 @@ package body Libadalang.Expr_Eval is
                         end return;
                      end;
                   else
-                     return Eval_Range_Attr (Rng.F_Range.As_Ada_Node, A);
+                     return Eval_Range_Attr
+                       (Rng.F_Range.As_Ada_Node, A, Dimension);
                   end if;
                end;
             when Ada_Ordinary_Fixed_Point_Def =>
                return Eval_Range_Attr
                  (D.As_Ordinary_Fixed_Point_Def.F_Range.F_Range.As_Ada_Node,
-                  A);
+                  A, Dimension);
             when Ada_Floating_Point_Def =>
                declare
                   Def : constant LAL.Floating_Point_Def :=
@@ -1102,7 +1146,8 @@ package body Libadalang.Expr_Eval is
                         end return;
                      end;
                   else
-                     return Eval_Range_Attr (Rng.F_Range.As_Ada_Node, A);
+                     return Eval_Range_Attr
+                       (Rng.F_Range.As_Ada_Node, A, Dimension);
                   end if;
                end;
 
@@ -1111,8 +1156,18 @@ package body Libadalang.Expr_Eval is
                   I : constant Array_Indices := D.As_Array_Type_Def.F_Indices;
                begin
                   if I.Kind = Ada_Constrained_Array_Indices then
+                     if Dimension > I.As_Constrained_Array_Indices
+                                      .F_List.Children_Count
+                     then
+                        raise Property_Error with
+                          "Array does not have" & Dimension'Image
+                          & " dimensions";
+                     end if;
+
                      return Eval_Range_Attr
-                       (I.As_Constrained_Array_Indices.F_List.Child (1), A);
+                       (I.As_Constrained_Array_Indices
+                        .F_List.Child (Dimension),
+                        A);
                   end if;
                   raise Property_Error with
                      "Cannot get " & A'Image & " attribute of type def "
@@ -1132,7 +1187,7 @@ package body Libadalang.Expr_Eval is
             begin
                --  We can always evaluate 'First and 'Last on arrays if
                --  they are statically constrained.
-               return Eval_Range_Attr (Type_Expr.As_Ada_Node, A);
+               return Eval_Range_Attr (Type_Expr.As_Ada_Node, A, Dimension);
             end;
 
          when others =>
@@ -1981,24 +2036,28 @@ package body Libadalang.Expr_Eval is
             begin
                if Name = "first" then
                   return Eval_Range_Attr
-                    (AR.F_Prefix.As_Ada_Node, Range_First);
+                    (AR.F_Prefix.As_Ada_Node, Range_First,
+                     Attribute_Dimension (AR));
                elsif Name = "last" then
                   return Eval_Range_Attr
-                    (AR.F_Prefix.As_Ada_Node, Range_Last);
+                    (AR.F_Prefix.As_Ada_Node, Range_Last,
+                     Attribute_Dimension (AR));
                elsif Name = "length" then
                   declare
-                     First : constant Eval_Result := Eval_Range_Attr
-                       (AR.F_Prefix.As_Ada_Node, Range_First);
-                     Last  : constant Eval_Result := Eval_Range_Attr
-                       (AR.F_Prefix.As_Ada_Node, Range_Last);
-                     Result : Big_Integer :=
+                     Dimension : constant Positive := Attribute_Dimension (AR);
+                     First     : constant Eval_Result := Eval_Range_Attr
+                       (AR.F_Prefix.As_Ada_Node, Range_First, Dimension);
+                     Last      : constant Eval_Result := Eval_Range_Attr
+                       (AR.F_Prefix.As_Ada_Node, Range_Last, Dimension);
+                     Result    : Big_Integer :=
                        As_Int (Last) - As_Int (First) + 1;
                   begin
                      pragma Assert (First.Kind = Last.Kind);
                      if Result < 0 then
                         Result.Set (0);
                      end if;
-                     return Create_Int_Result (First.Expr_Type, Result);
+                     return Create_Int_Result
+                       (AR.P_Universal_Int_Type.As_Base_Type_Decl, Result);
                   end;
                elsif Name = "range_length" then
                   --  Range_Length is a GNAT attribute for any discrete type.

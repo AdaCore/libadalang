@@ -1,3 +1,87 @@
+Working on node <ObjectDecl ["Default_First"] arrays.ads:17:4-17:53>
+====================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 2
+
+Working on node <ObjectDecl ["Type_First"] arrays.ads:21:4-21:56>
+=================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 10
+
+Working on node <ObjectDecl ["Type_Last"] arrays.ads:25:4-25:52>
+================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 15
+
+Working on node <ObjectDecl ["Type_Length"] arrays.ads:29:4-29:56>
+==================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 6
+
+Working on node <ObjectDecl ["Subtype_First"] arrays.ads:33:4-33:64>
+====================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: -4
+
+Working on node <ObjectDecl ["Alias_Last"] arrays.ads:37:4-37:52>
+=================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: -1
+
+Working on node <ObjectDecl ["Object_Length"] arrays.ads:41:4-41:55>
+====================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 4
+
+Working on node <ObjectDecl ["Enum_First"] arrays.ads:45:4-45:53>
+=================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 1
+
+Working on node <ObjectDecl ["Enum_Length"] arrays.ads:49:4-49:57>
+==================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 2
+
+Working on node <ObjectDecl ["Derived_Last"] arrays.ads:53:4-53:56>
+===================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 25
+
+Working on node <ObjectDecl ["Null_Length"] arrays.ads:57:4-57:59>
+==================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Result: 0
+
+Working on node <ObjectDecl ["Nonstatic"] arrays.ads:62:4-62:53>
+================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Exception: Array dimension must be static
+
+Working on node <ObjectDecl ["Negative"] arrays.ads:67:4-67:53>
+===============================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Exception: Array dimension must be positive
+
+Working on node <ObjectDecl ["Huge"] arrays.ads:72:4-72:56>
+===========================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Exception: out of range big integer
+
 Working on node <ObjectDecl ["Bad_Decl"] invalid.ads:6:4-6:43>
 ==============================================================
 
@@ -15,6 +99,12 @@ Working on node <ObjectDecl ["Unknown_Decl"] invalid.ads:12:4-12:61>
 
 Eval 'node.f_default_expr.p_eval_as_int'
 Exception: Cannot resolve attribute prefix
+
+Working on node <ObjectDecl ["Invalid_Dimension"] invalid.ads:18:4-18:62>
+=========================================================================
+
+Eval 'node.f_default_expr.p_eval_as_int'
+Exception: Array does not have 3 dimensions
 
 Working on node <ObjectDecl ["I1"] valid.ads:10:4-10:35>
 ========================================================

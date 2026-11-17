@@ -1,0 +1,4 @@
+driver: unparser
+rule: entry_body
+description: |
+  Check the space before an entry family index with short parameters.

@@ -1,0 +1,6 @@
+driver: unparser
+rule: entry_body
+description: |
+  Check the space before an entry family index without parameters.
+overridings:
+  - tall

@@ -900,7 +900,7 @@ package body Libadalang.Expr_Eval is
             return Eval_Range_Attr
               (D.As_Anonymous_Type.F_Type_Decl.As_Ada_Node, A, Dimension);
 
-         when Ada_Subtype_Indication =>
+         when Ada_Subtype_Indication_Range =>
             declare
                SI : constant LAL.Subtype_Indication :=
                   D.As_Subtype_Indication;
@@ -927,6 +927,36 @@ package body Libadalang.Expr_Eval is
                begin
                   return Expr_Eval (Expr);
                end;
+            elsif D.Kind = Ada_Call_Expr
+              and then D.As_Call_Expr.P_Is_Array_Slice
+            then
+               if Dimension /= 1 then
+                  raise Property_Error with "Invalid array dimension";
+               end if;
+
+               case D.As_Call_Expr.F_Suffix.Kind is
+                  when Ada_Bin_Op_Range | Ada_Subtype_Indication_Range =>
+                     --  Explicit bounds: A (L .. H) or A (T range L .. H)
+                     return Eval_Range_Attr (D.As_Call_Expr.F_Suffix, A);
+                  when Ada_Attribute_Ref =>
+                     --  Range attribute: A (B'Range) or A (B'Range (N))
+                     declare
+                        AR : constant Attribute_Ref :=
+                          D.As_Call_Expr.F_Suffix.As_Attribute_Ref;
+                     begin
+                        return Eval_Range_Attr
+                          (AR.F_Prefix.As_Ada_Node, A,
+                           Attribute_Dimension (AR));
+                     end;
+                  when Ada_Assoc_List =>
+                     --  Subtype mark: A (Index_Subtype)
+                     return Eval_Range_Attr
+                       (D.As_Call_Expr.F_Suffix.Child (1).As_Param_Assoc
+                        .F_R_Expr.As_Name.P_Name_Designated_Type.As_Ada_Node,
+                        A);
+                  when others =>
+                     raise Property_Error with "Unsupported slice range";
+               end case;
             elsif not D.As_Expr.P_Expression_Type.Is_Null
               and then D.As_Expr.P_Is_Static_Expr
             then

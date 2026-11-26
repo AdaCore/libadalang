@@ -36,3 +36,15 @@ Working on node <ObjectDecl ["E"] test.adb:28:4-28:33>
 
 Eval 'node.f_default_expr.p_is_static_expr()'
 Result: False
+
+Working on node <ObjectDecl ["Dynamic_Slice_Length"] test.adb:35:4-35:66>
+=========================================================================
+
+Eval 'node.f_default_expr.p_is_static_expr()'
+Result: False
+
+Working on node <ObjectDecl ["Literal_Slice_Length"] test.adb:39:4-39:59>
+=========================================================================
+
+Eval 'node.f_default_expr.p_is_static_expr()'
+Result: False

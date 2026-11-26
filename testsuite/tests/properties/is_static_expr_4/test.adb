@@ -27,6 +27,17 @@ procedure Test is
 
    E : Integer := CA_NOK'Length;
    --% node.f_default_expr.p_is_static_expr()
+
+   First : Positive := 1;
+   Last : Natural := 3;
+
+   --  A slice is not a static expression
+   Dynamic_Slice_Length : Integer := U_OK (First .. Last)'Length;
+   --% node.f_default_expr.p_is_static_expr()
+
+   --  A slice is not static, even when bounds are
+   Literal_Slice_Length : Integer := U_OK (1 .. 3)'Length;
+   --% node.f_default_expr.p_is_static_expr()
 begin
    null;
 end Test;

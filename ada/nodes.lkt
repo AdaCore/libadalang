@@ -15767,11 +15767,17 @@ class Expr: AdaNode {
                         )
                     )
                     or (
-                        # RM 4.9/8
-                        ar.prefix.referenced_decl().do((d) => d.is_array() and (
-                            d.as[ObjectDecl]?.is_statically_constrained()
-                            or d.as[BaseTypeDecl]?.is_statically_constrained()
-                        ))
+                        # referenced_decl() returns the original array
+                        # declaration for a slice, so exclude slices before
+                        # checking its static constraint (:rmlink:`4.9`).
+                        not ar.prefix.as[CallExpr]?.is_array_slice()
+                        and ar.prefix.referenced_decl().do(
+                            (d) => d.is_array() and (
+                                d.as[ObjectDecl]?.is_statically_constrained()
+                                or d.as[BaseTypeDecl]
+                                    ?.is_statically_constrained()
+                            )
+                        )
                         and attr in s"First"
                             | s"Last"
                             | s"Length"

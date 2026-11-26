@@ -1,2 +1,2 @@
 driver: inline-playground
-input_sources: [valid.ads, invalid.ads, arrays.ads]
+input_sources: [valid.ads, invalid.ads, arrays.ads, slices.adb]

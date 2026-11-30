@@ -1,0 +1,113 @@
+{
+  "node_configs": {
+    "ParamSpec": {
+      "node": [
+        {
+          "kind": "group",
+          "document": [
+            {"kind": "recurse_field", "field": "f_ids"},
+            "whitespace"
+          ]
+        },
+        {"kind": "tableSeparator", "text": ":"},
+        {
+          "kind": "group",
+          "document": {
+            "kind": "continuationLineIndent",
+            "contents": [
+              "line",
+              {"kind": "recurse_field", "field": "f_has_aliased"}
+            ]
+          }
+        },
+        {"kind": "tableSeparator", "text": ""},
+        {"kind": "recurse_field", "field": "f_mode"},
+        {"kind": "tableSeparator", "text": ""},
+        {
+          "kind": "group",
+          "id": "param_spec_type",
+          "document": {
+            "kind": "continuationLineIndent",
+            "contents": [
+              "softline",
+              {"kind": "recurse_field", "field": "f_type_expr"}
+            ]
+          }
+        },
+        {"kind": "recurse_field", "field": "f_default_expr"},
+        {"kind": "recurse_field", "field": "f_aspects"}
+      ],
+      "fields": {
+        "f_has_aliased": {
+          "kind": "if",
+          "condition": {
+            "kind": "is_a",
+            "node": "this_field",
+            "pattern": {"kind": "node", "type": "AliasedPresent"}
+          },
+          "then": ["recurse", "whitespace"],
+          "else": "recurse"
+        },
+        "f_mode": {
+          "kind": "match",
+          "node": "this_field",
+          "matchers": [
+            {
+              "pattern": {"kind": "node", "type": "ModeInOut"},
+              "document": "recurse"
+            },
+            {
+              "pattern": {"kind": "node", "type": "ModeOut"},
+              "document": [{"kind": "tableSeparator", "text": ""}, "recurse"]
+            },
+            {
+              "pattern": "*",
+              "document": ["recurse", {"kind": "tableSeparator", "text": ""}]
+            }
+          ]
+        },
+        "f_default_expr": [
+          "whitespace",
+          {"kind": "text", "text": ":="},
+          {
+            "kind": "ifBreak",
+            "groupId": "param_spec_type",
+            "breakContents": {
+              "kind": "continuationLineIndent",
+              "contents": {
+                "kind": "continuationLineIndent",
+                "contents": {"kind": "group", "document": ["line", "recurse"]}
+              }
+            },
+            "flatContents": {
+              "kind": "continuationLineIndent",
+              "contents": {"kind": "group", "document": ["line", "recurse"]}
+            }
+          }
+        ]
+      }
+    },
+    "ModeInOut": {
+      "node": [
+        {"kind": "text", "text": "in"},
+        "whitespace",
+        {
+          "kind": "if",
+          "condition": {
+            "kind": "is_a",
+            "node": {
+              "kind": "eval_member",
+              "prefix": "this_node",
+              "member": "parent"
+            },
+            "pattern": {"kind": "node", "type": "ParamSpec"}
+          },
+          "then": {"kind": "tableSeparator", "text": ""},
+          "else": []
+        },
+        {"kind": "text", "text": "out"},
+        "whitespace"
+      ]
+    }
+  }
+}

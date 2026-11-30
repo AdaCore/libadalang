@@ -23,6 +23,9 @@ In the `gnatpp` group, each snippet mimics a `gnatpp` switch, and its
 directory is named after that switch, without the leading dashes and without
 the value for switches that take one (e.g. `separate-then`, `par-threshold`).
 
+The `alignment` group contains optional layouts for aligning code in columns,
+such as aligning the keywords in parameter modes.
+
 The `line-wrapping` group contains optional wrapping layouts, such as filling
 lines in string concatenations instead of breaking before every `&`.
 

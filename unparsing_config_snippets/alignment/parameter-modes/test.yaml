@@ -1,0 +1,6 @@
+driver: unparser
+is_snippet: true
+rule: subp_decl
+
+description: |
+  Align aliased, in, out, and parameter types in separate columns.

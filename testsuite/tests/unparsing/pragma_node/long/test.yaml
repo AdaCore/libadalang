@@ -1,5 +1,5 @@
 driver: unparser
 rule: pragma
 description: |
-  Test that when the pragma is long, a line break is added after the `pragma`
-  keyword.
+  Keep the pragma name beside the keyword even when the line exceeds the
+  configured width.

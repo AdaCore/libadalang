@@ -1,0 +1,5 @@
+driver: unparser
+rule: pragma
+description: |
+  Preserve the comment between the keyword and the name. Indent both the
+  comment and the name, and keep the short argument list with the name.

@@ -5761,27 +5761,22 @@
         "kind": "group",
         "document": [
           {
-            "kind": "text",
-            "text": "pragma"
-          },
-          {
             "kind": "continuationLineIndent",
             "contents": [
-              "line",
               {
-                "kind": "group",
-                "document": [
-                  {
-                    "kind": "recurse_field",
-                    "field": "f_id"
-                  },
-                  {
-                    "kind": "recurse_field",
-                    "field": "f_args"
-                  }
-                ]
+                "kind": "text",
+                "text": "pragma"
+              },
+              "whitespace",
+              {
+                "kind": "recurse_field",
+                "field": "f_id"
               }
             ]
+          },
+          {
+            "kind": "group",
+            "document": {"kind": "recurse_field", "field": "f_args"}
           },
           {
             "kind": "text",

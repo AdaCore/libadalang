@@ -1,0 +1,7 @@
+driver: unparser
+rule: stmts
+description: |
+  Keep the start of the expression with return when it fits. A leading call
+  can wrap before its arguments, and a comparison can wrap before its operator.
+  When a right-hand call wraps after a standalone operator, indent the call
+  name relative to the operator and its arguments relative to the name.

@@ -1,0 +1,6 @@
+driver: unparser
+rule: stmts
+description: |
+  Keep the call name with return when it fits. Indent a wrapped argument
+  list relative to the start of the call name, even when the name alone
+  exceeds the line width.

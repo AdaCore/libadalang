@@ -431,7 +431,7 @@ class GPRProject:
         with_trivia: bool = True,
         tab_stop: int = 8,
     ) -> AnalysisContext:
-        ${py_doc("libadalang.gpr_project_initialize_context", 8)}
+        ${py_doc("libadalang.gpr_project_create_context", 8)}
         c_project = _coerce_bytes("project", project, or_none=True)
         c_charset = _coerce_bytes("charset", charset, or_none=True)
 

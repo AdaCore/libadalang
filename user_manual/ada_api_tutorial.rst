@@ -354,10 +354,12 @@ where? Teaching Libadalang how to do this is done through the use of :ref:`unit
 providers <unit-providers>`.
 
 The default unit provider, i.e. the one that is used if you don't pass anything
-specific to ``Libadalang.Analysis.Create_Context``, assumes that all
-compilation units follow the `GNAT naming convention
-<http://docs.adacore.com/gnat_ugn-docs/html/gnat_ugn/gnat_ugn/the_gnat_compilation_model.html#file-naming-rules>`_
-and that all source files are in the current directory.
+specific to ``Libadalang.Analysis.Create_Context``, uses GPR2 to locate the
+native Ada runtime. For other units, it looks for source files in the current
+directory following the `GNAT naming convention
+<http://docs.adacore.com/gnat_ugn-docs/html/gnat_ugn/gnat_ugn/the_gnat_compilation_model.html#file-naming-rules>`_.
+To use a specific target or runtime, configure the project-based analysis
+described below.
 
 If the organization of your project is completely custom, you can either
 derive ``Libadalang.Analysis.Unit_Provider_Interface``, implementing the

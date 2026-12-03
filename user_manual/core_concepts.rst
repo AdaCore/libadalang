@@ -159,10 +159,11 @@ and subprogram bodies and subunits ("separates") are processed as body units.
 
 The analysis context constructor takes an unit provider: name resolution will
 use this provider whenever it needs to resolve a unit reference to a source
-file. In the absence of an explicit unit provider, the default one will look
-for source files in the current directory following the GNAT naming convention:
-for instance ``parent-child.ads`` for the specification of the ``Parent.Child``
-unit.
+file. In the absence of an explicit unit provider, the default one first looks
+for the unit in the native Ada runtime, located using GPR2. For other units, it
+looks for source files in the current directory following the GNAT naming
+convention: for instance ``parent-child.ads`` for the specification of the
+``Parent.Child`` unit.
 
 Libadalang allows you to create your own unit provider, should the naming
 convention of your project be totally custom, but it also comes with two very

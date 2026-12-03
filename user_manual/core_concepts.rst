@@ -119,6 +119,15 @@ properties are always supposed to return a correct result. However, on
 incorrect code, they can either return approximate results, or raise
 ``Property_Error`` exceptions (``PropertyError`` in Python).
 
+For reference resolution on potentially incorrect code,
+``P_Failsafe_Referenced_Decl`` (``p_failsafe_referenced_decl`` in Python)
+catches ``Property_Error`` exceptions and returns a ``Refd_Decl`` value
+(``RefdDecl`` in Python). This result includes the referenced declaration and a
+status indicating whether resolution was precise, used an imprecise fallback,
+failed, or found no reference. Pass ``Imprecise_Fallback => True``
+(``imprecise_fallback=True`` in Python) to allow an approximate result when
+precise resolution fails. This option is disabled by default.
+
 In interactive tools such as IDEs, the source code can evolve so that it is
 necessary to recompute information. In Libadalang, the analysis unit creation
 primitives can reload an analysis unit if the corresponding source file was

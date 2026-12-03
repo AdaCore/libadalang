@@ -186,17 +186,16 @@ Output
 .. code-block:: text
 
    <Id "Name" print_os.adb:7:17-7:21>
-     references <ObjectDecl ["Name"] os.ads:6:7-6:53>
+     references <ObjectDecl ["Name"] os.ads:5:7-5:53>
 
    Unit text:
     1 | package OS is
-    2 |    Bits : constant := 32;
+    2 |
     3 |
     4 |
-    5 |
-    6 |       Name : constant String := "microsoft-windows";
+    5 |       Name : constant String := "microsoft-windows";
+    6 |
     7 |
     8 |
-    9 |
-   10 | end OS;
-   11 |
+    9 | end OS;
+   10 |

@@ -152,9 +152,9 @@ program>`, you should get:
 .. code-block:: text
 
    == main.adb ==
-   Line 33: u'Context : constant LAL.Analysis_Context := LAL.Create_Context;'
-   Line 38: u'Filename : constant String := Ada.Command_Line.Argument (I);'
-   Line 39: u'Unit     : constant LAL.Analysis_Unit :=\n            Context.Get_From_File (Filename);'
+   Line 33: 'Context : constant LAL.Analysis_Context := LAL.Create_Context;'
+   Line 38: 'Filename : constant String := Ada.Command_Line.Argument (I);'
+   Line 39: 'Unit     : constant LAL.Analysis_Unit :=\n            Context.Get_From_File (Filename);'
 
 Note on API discoverability
 ---------------------------
@@ -336,12 +336,12 @@ This time, running this updated program on the
 .. code-block:: text
 
    == main.adb ==
-   Line 33: u'Context : constant LAL.Analysis_Context := LAL.Create_Context;'
-      type is: u'type Analysis_Context is tagged private;'
-   Line 38: u'Filename : constant String := Ada.Command_Line.Argument (I);'
-      type is: u'type String is array (Positive range <>) of Character;'
-   Line 39: u'Unit     : constant LAL.Analysis_Unit :=\n            Context.Get_From_File (Filename);'
-      type is: u'type Analysis_Unit is tagged private;'
+   Line 33: 'Context : constant LAL.Analysis_Context := LAL.Create_Context;'
+      type is: 'type Analysis_Context is tagged private;'
+   Line 38: 'Filename : constant String := Ada.Command_Line.Argument (I);'
+      type is: 'type String is array (Positive range <>) of Character;'
+   Line 39: 'Unit     : constant LAL.Analysis_Unit :=\n            Context.Get_From_File (Filename);'
+      type is: 'type Analysis_Unit is tagged private;'
 
 We have seen here :meth:`libadalang.TypeExpr.p_designated_type_decl`, which
 resolves references to types, but Libadalang offers many more properties to

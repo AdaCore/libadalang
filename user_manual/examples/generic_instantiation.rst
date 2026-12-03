@@ -31,9 +31,9 @@ Python
 
    # Getting the fully qualified name of the generic instantiation's parameter
 
-   print unit.root.find(
-      lambda n: n.is_a(lal.Identifier) and n.text == 'Integer'
-   ).p_referenced_decl().p_fully_qualified_name
+   print(unit.root.find(
+       lambda n: n.is_a(lal.Identifier) and n.text == 'Integer'
+   ).p_referenced_decl().p_fully_qualified_name)
 
    # Getting the fully qualified name of the type of T, from the instantiation
 
@@ -44,7 +44,7 @@ Python
    obj_decl = inst.find(lal.ObjectDecl)
 
    # Then, print the type of the object_decl
-   print obj_decl.f_type_expr.p_designated_type_decl.p_fully_qualified_name
+   print(obj_decl.f_type_expr.p_designated_type_decl.p_fully_qualified_name)
 
 Ada
 ---

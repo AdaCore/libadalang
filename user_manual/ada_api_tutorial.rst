@@ -365,22 +365,25 @@ corresponding primitives according to your project rules, or use features from
 the ``Libadalang.Auto_Provider`` package to let Libadalang automatically
 discover your source files.
 
-However, if your project can be built with a GPR project file, Libadalang comes
-with a LibGPR2 adapter to leverage the knowledge of your GPR files: the
-``Libadalang.Project_Provider`` package. Using it should be straightforward for
-people familiar with the ``GPR2`` API:
+For a project described by a GPR project file, use
+``Libadalang.Analysis.Create_Context_From_Project`` after loading the project
+tree with ``GPR2``. This creates a project unit provider and configures the
+context using the project's preprocessing settings, configuration pragmas and
+default charset (as specified by ``-gnatW8``). It also loads target information
+when supplied through the ``-gnateT`` compiler switch.
+
+The following snippets use ``GPR2.Options`` and ``GPR2.Project.Tree``: add
+``with`` clauses for these packages to your program.
 
 .. code-block:: ada
 
    declare
       package LAL renames Libadalang.Analysis;
-      package LAL_GPR renames Libadalang.Project_Provider;
 
       Options : GPR2.Options.Object;
       Tree    : GPR2.Project.Tree.Object;
 
-      Context  : LAL.Analysis_Context;
-      Provider : LAL.Unit_Provider_Reference;
+      Context : LAL.Analysis_Context;
    begin
       --  Call Options.Add_Switch to add all project-related parameters
       --
@@ -398,12 +401,21 @@ people familiar with the ``GPR2`` API:
          raise Program_Error with "error loading the project tree";
       end if;
 
-      --  Create a unit provider that uses Tree to resolve references, and an
-      --  analysis context using that provider.
+      --  Create an analysis context using the project's settings
 
-      Provider := LAL_GPR.Create_Project_Unit_Provider (Tree);
-      Context := LAL.Create_Context (Unit_Provider => Provider);
+      Context := LAL.Create_Context_From_Project (Tree);
    end;
+
+.. note::
+
+   ``Create_Context_From_Project`` installs a file reader to handle
+   preprocessing, so the returned context cannot be used for buffer-based
+   parsing or rewriting, even if the project does not require preprocessing.
+
+If you manage source loading and analysis settings yourself, you can instead
+use ``Libadalang.Project_Provider.Create_Project_Unit_Provider`` and pass the
+result to ``Create_Context``. A unit provider only handles compilation unit
+lookup: it does not apply the other project settings listed above.
 
 Once this compilation unit lookup matter is solved, all you need to do is to
 call the right properties to get the job done. Let's update the previous little
@@ -413,16 +425,15 @@ from the first command-line argument:
 
 .. code-block:: ada
 
-   function Load_Project return LAL.Unit_Provider_Reference;
+   function Load_Project return LAL.Analysis_Context;
    --  Load the project file designated by the first command-line argument
+   --  and create an analysis context from it.
 
    ------------------
    -- Load_Project --
    ------------------
 
-   function Load_Project return LAL.Unit_Provider_Reference is
-      package LAL_GPR renames Libadalang.Project_Provider;
-
+   function Load_Project return LAL.Analysis_Context is
       Project_Filename : constant String := Ada.Command_Line.Argument (1);
       Options          : GPR2.Options.Object;
       Tree             : GPR2.Project.Tree.Object;
@@ -435,7 +446,7 @@ from the first command-line argument:
       then
          raise Program_Error with "error loading the project tree";
       end if;
-      return LAL_GPR.Create_Project_Unit_Provider (Tree);
+      return LAL.Create_Context_From_Project (Tree);
    end Load_Project;
 
 This assumes that the first command-line argument is the name of the project
@@ -447,12 +458,11 @@ arguments to start at argument number 2:
    --  Try to parse all remaining source file given as arguments
    for I in 2 .. Ada.Command_Line.Argument_Count loop
 
-Then use our new ``Load_Project`` function when creating the analysis context:
+Then use our new ``Load_Project`` function to create the analysis context:
 
 .. code-block:: ada
 
-   Context : constant LAL.Analysis_Context :=
-      LAL.Create_Context (Unit_Provider => Load_Project);
+   Context : constant LAL.Analysis_Context := Load_Project;
 
 .. _resolving types:
 

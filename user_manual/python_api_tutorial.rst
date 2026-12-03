@@ -257,24 +257,39 @@ currently in Python:
   :meth:`libadalang.UnitProvider.auto` to let Libadalang automatically discover
   your source files.
 
-* You can use features from the project provider, provided by
-  :meth:`libadalang.GPRProject.create_unit_provider` to use a GNAT project
-  file.
+* For a project described by a GPR project file, create a
+  :class:`libadalang.GPRProject` and use
+  :meth:`libadalang.GPRProject.create_context`. This creates a project unit
+  provider and configures the context using the project's preprocessing
+  settings, configuration pragmas and default charset (as specified by
+  ``-gnatW8``). It also loads target information when supplied through the
+  ``-gnateT`` compiler switch.
+
+.. note::
+
+   ``GPRProject.create_context`` installs a file reader to handle preprocessing,
+   so the returned context cannot be used for buffer-based parsing or rewriting,
+   even if the project does not require preprocessing.
+
+If you manage source loading and analysis settings yourself, you can instead
+use :meth:`libadalang.GPRProject.create_unit_provider` and pass the result to
+:class:`libadalang.AnalysisContext`. A unit provider only handles compilation
+unit lookup: it does not apply the other project settings listed above.
 
 Be aware though, that because of lack of access to proper Python API to process
 GNAT project files, the corresponding facilities in Python are limited for the
 moment. If the above options are not sufficient for you, we recommend using the
 :ref:`Ada API <Ada API Tutorial>`.
 
-In our program, we'll create a simple project unit provider if a project file
-is provided. If not, we'll use the default settings.
+In our program, we'll create an analysis context from the project if a project
+file is provided. If not, we'll use the default settings.
 
 Finally, let's update our code to use Libadalang's name resolution
 capabilities: when we find an object declaration, we'll print the entity
 representing the type of the object declaration.
 
 .. code-block:: python
-    :emphasize-lines: 27
+    :emphasize-lines: 26
 
     import libadalang as lal
     import argparse
@@ -284,12 +299,11 @@ representing the type of the object declaration.
     parser.add_argument('files', help='Files to analyze', type=str, nargs='+')
     args = parser.parse_args()
 
-    provider = None
     if args.project:
         project = lal.GPRProject(args.project)
-        provider = project.create_unit_provider()
-
-    context = lal.AnalysisContext(unit_provider=provider)
+        context = project.create_context()
+    else:
+        context = lal.AnalysisContext()
 
     for filename in args.files:
         unit = context.get_from_file(filename)
@@ -417,10 +431,7 @@ runtime, ...) and just returns the list of source files:
    import libadalang as lal
 
    project = lal.GPRProject(...)
-   context: lal.AnalysisContext = lal.AnalysisContext(
-       unit_provider=project.create_unit_provider(...),
-       ...
-   )
+   context: lal.AnalysisContext = project.create_context()
    id: lal.DefiningName = ...
 
    source_files = project.source_files()

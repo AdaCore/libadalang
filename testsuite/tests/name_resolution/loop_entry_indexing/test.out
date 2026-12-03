@@ -92,4 +92,251 @@ Expr: <Id "Max" indexed_entry.adb:11:51-11:54>
   expected type: <ConcreteTypeDecl ["Integer"] in Standard>
 
 
+Analyzing named_loop.adb
+########################
+
+Resolving xrefs for node <PragmaNode named_loop.adb:9:7-9:56>
+*************************************************************
+
+Expr: <Id "Loop_Invariant" named_loop.adb:9:14-9:28>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <RelationOp named_loop.adb:9:30-9:54>
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <CallExpr named_loop.adb:9:30-9:50>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <AttributeRef named_loop.adb:9:30-9:42>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "X" named_loop.adb:9:30-9:31>
+  references:    <DefiningName "X" named_loop.adb:6:4-6:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Loop_Entry" named_loop.adb:9:32-9:42>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Outer" named_loop.adb:9:44-9:49>
+  references:    <DefiningName "Outer" named_loop.adb:8:4-8:9>
+  type:          None
+  expected type: None
+Expr: <OpEq named_loop.adb:9:51-9:52>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "X" named_loop.adb:9:53-9:54>
+  references:    <DefiningName "X" named_loop.adb:6:4-6:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+
+Resolving xrefs for node <PragmaNode named_loop.adb:14:10-14:51>
+****************************************************************
+
+Expr: <Id "Assert" named_loop.adb:14:17-14:23>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <RelationOp named_loop.adb:14:25-14:49>
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <CallExpr named_loop.adb:14:25-14:45>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <AttributeRef named_loop.adb:14:25-14:37>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "X" named_loop.adb:14:25-14:26>
+  references:    <DefiningName "X" named_loop.adb:6:4-6:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Loop_Entry" named_loop.adb:14:27-14:37>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Outer" named_loop.adb:14:39-14:44>
+  references:    <DefiningName "Outer" named_loop.adb:8:4-8:9>
+  type:          None
+  expected type: None
+Expr: <OpEq named_loop.adb:14:46-14:47>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "X" named_loop.adb:14:48-14:49>
+  references:    <DefiningName "X" named_loop.adb:6:4-6:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+
+Resolving xrefs for node <PragmaNode named_loop.adb:18:10-18:59>
+****************************************************************
+
+Expr: <Id "Assert" named_loop.adb:18:17-18:23>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <RelationOp named_loop.adb:18:25-18:57>
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <CallExpr named_loop.adb:18:25-18:49>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <CallExpr named_loop.adb:18:25-18:45>
+  references:    None
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <AttributeRef named_loop.adb:18:25-18:37>
+  references:    None
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <Id "A" named_loop.adb:18:25-18:26>
+  references:    <DefiningName "A" named_loop.adb:4:4-4:5>
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <Id "Loop_Entry" named_loop.adb:18:27-18:37>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Inner" named_loop.adb:18:39-18:44>
+  references:    <DefiningName "Inner" named_loop.adb:12:7-12:12>
+  type:          None
+  expected type: None
+Expr: <Id "I" named_loop.adb:18:47-18:48>
+  references:    <DefiningName "I" named_loop.adb:8:16-8:17>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <OpEq named_loop.adb:18:50-18:51>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <CallExpr named_loop.adb:18:52-18:57>
+  references:    <DefiningName "A" named_loop.adb:4:4-4:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "A" named_loop.adb:18:52-18:53>
+  references:    <DefiningName "A" named_loop.adb:4:4-4:5>
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <Id "I" named_loop.adb:18:55-18:56>
+  references:    <DefiningName "I" named_loop.adb:8:16-8:17>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+
+Resolving xrefs for node <PragmaNode named_loop.adb:21:10-21:65>
+****************************************************************
+
+Expr: <Id "Assert" named_loop.adb:21:17-21:23>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <RelationOp named_loop.adb:21:25-21:63>
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <CallExpr named_loop.adb:21:25-21:52>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <CallExpr named_loop.adb:21:25-21:45>
+  references:    None
+  type:          <ConcreteTypeDecl ["Matrix"] named_loop.adb:3:4-3:53>
+  expected type: None
+Expr: <AttributeRef named_loop.adb:21:25-21:37>
+  references:    None
+  type:          <ConcreteTypeDecl ["Matrix"] named_loop.adb:3:4-3:53>
+  expected type: None
+Expr: <Id "M" named_loop.adb:21:25-21:26>
+  references:    <DefiningName "M" named_loop.adb:5:4-5:5>
+  type:          <ConcreteTypeDecl ["Matrix"] named_loop.adb:3:4-3:53>
+  expected type: None
+Expr: <Id "Loop_Entry" named_loop.adb:21:27-21:37>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Outer" named_loop.adb:21:39-21:44>
+  references:    <DefiningName "Outer" named_loop.adb:8:4-8:9>
+  type:          None
+  expected type: None
+Expr: <Id "I" named_loop.adb:21:47-21:48>
+  references:    <DefiningName "I" named_loop.adb:8:16-8:17>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "J" named_loop.adb:21:50-21:51>
+  references:    <DefiningName "J" named_loop.adb:12:19-12:20>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <OpEq named_loop.adb:21:53-21:54>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <CallExpr named_loop.adb:21:55-21:63>
+  references:    <DefiningName "M" named_loop.adb:5:4-5:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "M" named_loop.adb:21:55-21:56>
+  references:    <DefiningName "M" named_loop.adb:5:4-5:5>
+  type:          <ConcreteTypeDecl ["Matrix"] named_loop.adb:3:4-3:53>
+  expected type: None
+Expr: <Id "I" named_loop.adb:21:58-21:59>
+  references:    <DefiningName "I" named_loop.adb:8:16-8:17>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "J" named_loop.adb:21:61-21:62>
+  references:    <DefiningName "J" named_loop.adb:12:19-12:20>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+
+Resolving xrefs for node <PragmaNode named_loop.adb:29:10-29:59>
+****************************************************************
+
+Expr: <Id "Assert" named_loop.adb:29:17-29:23>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <RelationOp named_loop.adb:29:25-29:57>
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <CallExpr named_loop.adb:29:25-29:45>
+  references:    None
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <AttributeRef named_loop.adb:29:25-29:37>
+  references:    None
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <Id "A" named_loop.adb:29:25-29:26>
+  references:    <DefiningName "A" named_loop.adb:4:4-4:5>
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <Id "Loop_Entry" named_loop.adb:29:27-29:37>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <Id "Outer" named_loop.adb:29:39-29:44>
+  references:    <DefiningName "Outer" named_loop.adb:26:10-26:15>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <OpEq named_loop.adb:29:46-29:47>
+  references:    None
+  type:          None
+  expected type: None
+Expr: <CallExpr named_loop.adb:29:48-29:57>
+  references:    <DefiningName "A" named_loop.adb:4:4-4:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "A" named_loop.adb:29:48-29:49>
+  references:    <DefiningName "A" named_loop.adb:4:4-4:5>
+  type:          <ConcreteTypeDecl ["Vector"] named_loop.adb:2:4-2:45>
+  expected type: None
+Expr: <Id "Outer" named_loop.adb:29:51-29:56>
+  references:    <DefiningName "Outer" named_loop.adb:26:10-26:15>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+
+
 Done.

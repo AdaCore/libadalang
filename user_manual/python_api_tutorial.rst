@@ -250,12 +250,17 @@ compilation units follow the `GNAT naming convention
 <http://docs.adacore.com/gnat_ugn-docs/html/gnat_ugn/gnat_ugn/the_gnat_compilation_model.html#file-naming-rules>`_
 and that all source files are in the current directory.
 
-If the organization of your project is not so simple, you have two options
-currently in Python:
+For other source layouts, you can:
 
-* You can use features from the auto-provider, provided by
-  :meth:`libadalang.UnitProvider.auto` to let Libadalang automatically discover
-  your source files.
+* Use :meth:`libadalang.UnitProvider.auto` to build a unit provider from a list
+  of source filenames.
+
+* Subclass :class:`libadalang.UnitProvider` and implement
+  :meth:`libadalang.UnitProvider.unit_location` for a custom layout. This method
+  maps a unit name and kind to a filename and a zero-based compilation unit
+  index within that file (``0`` for a file containing a single compilation
+  unit). Pass an instance of your provider to :class:`libadalang.AnalysisContext`
+  using the ``unit_provider`` argument.
 
 * For a project described by a GPR project file, create a
   :class:`libadalang.GPRProject` and use
@@ -275,11 +280,6 @@ If you manage source loading and analysis settings yourself, you can instead
 use :meth:`libadalang.GPRProject.create_unit_provider` and pass the result to
 :class:`libadalang.AnalysisContext`. A unit provider only handles compilation
 unit lookup: it does not apply the other project settings listed above.
-
-Be aware though, that because of lack of access to proper Python API to process
-GNAT project files, the corresponding facilities in Python are limited for the
-moment. If the above options are not sufficient for you, we recommend using the
-:ref:`Ada API <Ada API Tutorial>`.
 
 In our program, we'll create an analysis context from the project if a project
 file is provided. If not, we'll use the default settings.
@@ -415,16 +415,18 @@ failed (for instance due to incorrect analyzed source code).
 List of sources in a project
 ----------------------------
 
-Even though there is no dedicated Python API to analyze GNAT project files,
-Libadalang provides a convenience function to compute such a list:
-``libadalang.GPRProject.source_files``. This is especially useful to compute
-the analysis units to pass to the ``p_find_all_*`` properties (described in the
-previous section).
+Use :meth:`libadalang.GPRProject.source_files` to list source files in an
+already-loaded project tree. This is especially useful to compute the analysis
+units to pass to the ``p_find_all_*`` properties (described in the previous
+section). Pass project-loading parameters, such as the project filename and
+scenario variables, to :class:`libadalang.GPRProject` when creating it.
 
-This function takes the information necessary to load a project tree (name of
-the project file, scenario variables, etc.), a mode to determine the scope of
-the sources to consider (root project only, the whole project tree, the
-runtime, ...) and just returns the list of source files:
+The method's ``mode`` argument (:class:`libadalang.SourceFilesMode`) determines
+the scope of the sources to consider. By default, it includes the root project's
+sources and those of its non-externally built dependencies. Other modes select
+the root project only, the whole project tree, or the whole tree with runtime
+sources. The optional ``projects`` argument restricts the search to named
+subprojects.
 
 .. code-block:: python
 

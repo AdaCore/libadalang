@@ -125,8 +125,8 @@ Creating one provide/context for each aggregated project
 This complete example demonstrates how to use the ``GPR2`` API in order to
 analyze each aggregated project separately with Libadalang.
 
-Note that there is no equivalent in Python as the GPR2 project does not provide
-a Python API to analyze projects files.
+This example uses GPR2's project-tree traversal, which is not exposed by
+Libadalang's Python API.
 
 Input sources
 *************

@@ -333,15 +333,19 @@ We have seen here :meth:`libadalang.TypeExpr.p_designated_type_decl`, which
 resolves references to types, but Libadalang offers many more properties to
 deal with name resolution in Ada:
 
-* :meth:`libadalang.AdaNode.p_xref` will try to resolve from any node to the
-  corresponding declaration, much like an IDE would do when you Control-click
-  on an identifier, for instance.
+* :meth:`libadalang.Name.p_referenced_decl` resolves a :class:`libadalang.Name`
+  node to the declaration it references, much like an IDE would do when
+  navigating to a definition or declaration.
+
+* :meth:`libadalang.AdaNode.p_gnat_xref` is similar to ``p_referenced_decl``
+  but returns a defining name instead of a declaration, following GNAT-style
+  cross-reference conventions.
 
 * All the ``p_body_part*`` and ``p_decl_part*`` properties will let you
   navigate between the specification and body that correspond to each other for
   various nodes: subprograms, packages, etc.
 
-* :meth:`libadalang.AdaNode.p_expression_type` returns the type of an expression.
+* :meth:`libadalang.Expr.p_expression_type` returns the type of an expression.
 
 * :meth:`libadalang.AdaNode.p_generic_instantiations` returns the list of
   package/subprogram generic instantiations that led to the creation of this

@@ -515,9 +515,12 @@ We have seen here the ``P_Designated_Type_Decl`` property, which resolves
 references to types, but Libadalang offers many more properties to deal with
 name resolution in Ada:
 
-* ``P_Xref`` property will try to resolve from any node to the corresponding
-  declaration, much like an IDE would do when you Control-click on an
-  identifier, for instance.
+* ``P_Referenced_Decl`` resolves a ``Name`` node to the declaration it
+  references, much like an IDE when navigating to a definition or declaration.
+
+* ``P_Gnat_Xref`` is similar to ``P_Referenced_Decl`` but returns a defining
+  name instead of a declaration, following GNAT-style cross-reference
+  conventions.
 
 * All the ``P_Body_Part*`` and ``P_Decl_Part*`` properties will let you
   navigate between the specification and body that correspond to each other for

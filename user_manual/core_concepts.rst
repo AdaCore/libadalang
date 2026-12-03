@@ -112,10 +112,11 @@ Python API.
 The syntax tree also serves for semantic analysis. Look for functions whose
 names match ``P_*`` in the Ada API or ``.p_*`` node members in the Python API:
 these are what we call node *properties* (hence the P prefix). They compute
-semantic information on top of the syntax tree. The most useful example is the
-``P_Xref`` property, which computes cross-reference information.  On legal Ada
-code bases, properties are always supposed to return a correct result. However,
-on incorrect code, they can either return approximate results, or raise
+semantic information on top of the syntax tree. For example, the
+``P_Referenced_Decl`` property (``p_referenced_decl`` in Python) resolves a
+``Name`` node to the declaration it references. On legal Ada code bases,
+properties are always supposed to return a correct result. However, on
+incorrect code, they can either return approximate results, or raise
 ``Property_Error`` exceptions (``PropertyError`` in Python).
 
 In interactive tools such as IDEs, the source code can evolve so that it is

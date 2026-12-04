@@ -12,8 +12,9 @@ General examples
 Input sources
 *************
 
-Get the projects files and sources from the :ref:`unit-providers-aggregate`
-section.
+Get the project files and sources from the :ref:`unit-providers-aggregate`
+section. The examples that select a single project use ``Main32``, declared in
+``main32.gpr``, whose source directories include ``arch32``.
 
 Sample code
 ***********
@@ -29,10 +30,12 @@ Ada
    with Libadalang.Analysis;
    with Libadalang.Project_Provider;
 
-   --  Create a unit provider for the "arch32/arch.gpr" project, loaded through
+   --  Create a unit provider for the "main32.gpr" project, loaded through
    --  the "agg.gpr" project.
    declare
       package LAL renames Libadalang.Analysis;
+
+      use type GPR2.Name_Type;
 
       Opts : GPR2.Options.Object;
       Tree : GPR2.Project.Tree.Object;
@@ -51,9 +54,9 @@ Ada
          raise Program_Error with "error loading the project tree";
       end if;
 
-      --  Fetch the "arch32/arch32.gpr" project
+      --  Find the Main32 project by its name
       for V of Tree loop
-         if V.Dir_Name.Simple_Name = "arch32" then
+         if V.Name = "Main32" then
             View := V;
             exit;
          end if;
@@ -104,10 +107,13 @@ Python
 
 .. code-block:: python
 
-   # Create a unit provider for the "arch32/arch.gpr" project, loaded through
+   import libadalang
+
+   # Create a unit provider for the "main32.gpr" project, loaded through
    # the "agg.gpr" project. Then create an analysis context using it.
+   # The project argument takes the name declared in the GPR project file.
    up = libadalang.UnitProvider.for_project(
-      'agg.gpr', project='arch32/arch.gpr'
+      'agg.gpr', project='Main32'
    )
 
    ctx = libadalang.AnalysisContext(unit_provider=up)
@@ -119,8 +125,8 @@ Creating one provide/context for each aggregated project
 This complete example demonstrates how to use the ``GPR2`` API in order to
 analyze each aggregated project separately with Libadalang.
 
-Note that there is no equivalent in Python as the GPR2 project does not provide
-a Python API to analyze projects files.
+This example uses GPR2's project-tree traversal, which is not exposed by
+Libadalang's Python API.
 
 Input sources
 *************

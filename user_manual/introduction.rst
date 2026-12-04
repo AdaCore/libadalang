@@ -102,9 +102,15 @@ file. Here is how you can parse the resulting file with Libadalang.
 
 .. attention::
 
-   You need to have a valid GNAT toolchain in your ``PATH``, and it also needs
-   to be the same GNAT toolchain that you use to compile the Ada project you're
-   analyzing.
+   Use a GNAT toolchain compatible with your Libadalang build to compile this
+   Ada program. The analyzed project's sources do not have to be compiled with
+   the same toolchain.
+
+   The default unit provider uses GPR2 to locate the native Ada runtime from a
+   GNAT toolchain available in your ``PATH``. For a different target or runtime,
+   use project-based analysis with the appropriate settings: see the
+   :ref:`Ada tutorial <ada-api-tutorial-unit-provider>` or the :ref:`Python
+   tutorial <python-api-tutorial-unit-provider>`.
 
 This snippet will create an analysis context, which usually corresponds to the
 context of your whole analysis - be it just one file, a whole project, or

@@ -112,11 +112,21 @@ Python API.
 The syntax tree also serves for semantic analysis. Look for functions whose
 names match ``P_*`` in the Ada API or ``.p_*`` node members in the Python API:
 these are what we call node *properties* (hence the P prefix). They compute
-semantic information on top of the syntax tree. The most useful example is the
-``P_Xref`` property, which computes cross-reference information.  On legal Ada
-code bases, properties are always supposed to return a correct result. However,
-on incorrect code, they can either return approximate results, or raise
+semantic information on top of the syntax tree. For example, the
+``P_Referenced_Decl`` property (``p_referenced_decl`` in Python) resolves a
+``Name`` node to the declaration it references. On legal Ada code bases,
+properties are always supposed to return a correct result. However, on
+incorrect code, they can either return approximate results, or raise
 ``Property_Error`` exceptions (``PropertyError`` in Python).
+
+For reference resolution on potentially incorrect code,
+``P_Failsafe_Referenced_Decl`` (``p_failsafe_referenced_decl`` in Python)
+catches ``Property_Error`` exceptions and returns a ``Refd_Decl`` value
+(``RefdDecl`` in Python). This result includes the referenced declaration and a
+status indicating whether resolution was precise, used an imprecise fallback,
+failed, or found no reference. Pass ``Imprecise_Fallback => True``
+(``imprecise_fallback=True`` in Python) to allow an approximate result when
+precise resolution fails. This option is disabled by default.
 
 In interactive tools such as IDEs, the source code can evolve so that it is
 necessary to recompute information. In Libadalang, the analysis unit creation
@@ -149,10 +159,11 @@ and subprogram bodies and subunits ("separates") are processed as body units.
 
 The analysis context constructor takes an unit provider: name resolution will
 use this provider whenever it needs to resolve a unit reference to a source
-file. In the absence of an explicit unit provider, the default one will look
-for source files in the current directory following the GNAT naming convention:
-for instance ``parent-child.ads`` for the specification of the ``Parent.Child``
-unit.
+file. In the absence of an explicit unit provider, the default one first looks
+for the unit in the native Ada runtime, located using GPR2. For other units, it
+looks for source files in the current directory following the GNAT naming
+convention: for instance ``parent-child.ads`` for the specification of the
+``Parent.Child`` unit.
 
 Libadalang allows you to create your own unit provider, should the naming
 convention of your project be totally custom, but it also comes with two very

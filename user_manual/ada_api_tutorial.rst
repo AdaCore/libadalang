@@ -76,14 +76,16 @@ an analysis unit is very simple:
    Unit    : constant LAL.Analysis_Unit :=
       Context.Get_From_File ("my_file.adb");
 
-Both ``Analysis_Context`` and ``Analysis_Unit`` values are references
-(assignment creates an alias, not a copy), and these are reference-counted, so
-you don't need to do anything special regarding resource allocation.
+Both :ada:ref:`Libadalang.Analysis.Analysis_Context` and
+:ada:ref:`Libadalang.Analysis.Analysis_Unit` values are references (assignment
+creates an alias, not a copy), and these are reference-counted, so you don't
+need to do anything special regarding resource allocation.
 
 Assuming that parsing went well enough for the parsers to create a tree, the
-``Libadalang.Analysis.Root`` unit primitive will return the root node
-associated to ``Unit``. You can then use the ``Libadalang.Analysis.Traverse``
-node primitive to call a function on all nodes in this tree:
+:ada:ref:`Libadalang.Analysis.Analysis_Unit.Root` unit primitive will return
+the root node associated to ``Unit``. You can then use the
+:ada:ref:`Libadalang.Analysis.Ada_Node.Traverse` node primitive to call a
+function on all nodes in this tree:
 
 .. code-block:: ada
 
@@ -92,11 +94,13 @@ node primitive to call a function on all nodes in this tree:
 
    Unit.Root.Traverse (Process_Node'Access);
 
-If there are fatal parsing errors, or if the file cannot be read, the unit
-root will be null, but the unit will have diagnostics: see the
-``Libadalang.Analysis.Has_Diagnostics``, ``Diagnostics`` and
-``Format_GNU_Diagnostic`` unit primitives to check the presence of diagnostics,
-get their list, and format them into user-friendly error messages.
+If there are fatal parsing errors, or if the file cannot be read, the unit root
+will be null, but the unit will have diagnostics: see the
+:ada:ref:`Libadalang.Analysis.Analysis_Unit.Has_Diagnostics`,
+:ada:ref:`Libadalang.Analysis.Analysis_Unit.Diagnostics` and
+:ada:ref:`Libadalang.Analysis.Analysis_Unit.Format_GNU_Diagnostic` unit
+primitives to check the presence of diagnostics, get their list, and format
+them into user-friendly error messages.
 
 .. code-block:: ada
 
@@ -109,28 +113,30 @@ get their list, and format them into user-friendly error messages.
 
 Now what can we do with a node? One of the first things to do is to check the
 kind: is it a subprogram specification? a call expression? an object
-declaration? The ``Libadalang.Analysis.Kind`` node primitives will tell,
-returning the appropriate value from the
-``Libadalang.Common.Ada_Node_Kind_Type`` enumeration. Here, we want to process
-specifically the nodes whose kind is ``Ada_Object_Decl``.
+declaration? The :ada:ref:`Libadalang.Analysis.Ada_Node.Kind` node primitives
+will tell, returning the appropriate value from the
+:ada:ref:`Libadalang.Common.Ada_Node_Kind_Type` enumeration. Here, we want to
+process specifically the nodes whose kind is ``Ada_Object_Decl``.
 
 .. attention::
+
     There is a correspondence between kind names and type names: The kind is
     prefixed by the language name, so the type name for an object declaration
-    is ``Object_Decl``, and the kind name is ``Ada_Object_Decl``.
+    is :ada:ref:`Libadalang.Analysis.Object_Decl`, and the kind name is
+    ``Ada_Object_Decl``.
 
-    For abstract node types with several derived types, such as ``Basic_Decl``,
-    subtypes are exposed with the corresponding name and range (here
-    ``Ada_Basic_Decl``).
+    For abstract node types with several derived types, such as
+    :ada:ref:`Libadalang.Analysis.Basic_Decl`, subtypes are exposed with the
+    corresponding name and range (here ``Ada_Basic_Decl``).
 
 Another useful thing to do with nodes is to relate them to the original source
 code. The first obvious way to do this is to get the source code excerpts that
-were parsed to create them: the ``Libadalang.Analysis.Text`` node
-primitive does this. Another way is to get the source location corresponding to
-the first/last tokens that belong to this node: the
-``Libadalang.Analysis.Sloc_Range`` node primitive will do this, returning a
-``Langkit_Support.Slocs.Source_Location_Range`` record. This provides the
-expected start/end line/column numbers.
+were parsed to create them: the :ada:ref:`Libadalang.Analysis.Ada_Node.Text`
+node primitive does this. Another way is to get the source location
+corresponding to the first/last tokens that belong to this node: the
+:ada:ref:`Libadalang.Analysis.Ada_Node.Sloc_Range` node primitive will do this,
+returning a :ada:ref:`Langkit_Support.Slocs.Source_Location_Range` record. This
+provides the expected start/end line/column numbers.
 
 .. code-block:: ada
 
@@ -150,21 +156,25 @@ Accessing node fields
 
 Another thing to do with nodes is to access their fields. Each kind of node has
 a specific set of fields: child nodes in the parsing tree. For instance,
-``Object_Decl`` nodes have 8 syntactic fields:
+:ada:ref:`Libadalang.Analysis.Object_Decl` nodes have 8 syntactic fields:
 
-* ``F_Ids``: identifiers for the declared objects;
-* ``F_Has_Aliased``: node to materialize the presence/absence for the
-  ``aliased`` keyword;
-* ``F_Has_Constant``: node to materialize the presence/absence for the
-  ``constant`` keyword;
-* ``F_Mode``: node to materialize the parameter passing mode (when the object
-  declaration is used as a generic formal);
-* ``F_Type_Expr``: type for the declared objects;
-* ``F_Default_Expr``: expression to initialize the declared objects or provide
-  a default value;
-* ``F_Renaming_Clause``: part that follows the ``renames`` keyword when the
-  declaration is a renaming.
-* ``F_Aspects``: list of aspects associated to this declaration.
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Ids`: identifiers for the
+  declared objects;
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Has_Aliased`: node to materialize
+  the presence/absence for the ``aliased`` keyword;
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Has_Constant`: node to
+  materialize the presence/absence for the ``constant`` keyword;
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Mode`: node to materialize the
+  parameter passing mode (when the object declaration is used as a generic
+  formal);
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Type_Expr`: type for the declared
+  objects;
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Default_Expr`: expression to
+  initialize the declared objects or provide a default value;
+* :ada:ref:`Libadalang.Analysis.Object_Decl.F_Renaming_Clause`: part that
+  follows the ``renames`` keyword when the declaration is a renaming.
+* :ada:ref:`Libadalang.Analysis.Basic_Decl.F_Aspects`: list of aspects
+  associated to this declaration.
 
 Accessing them is as simple as using the homonym primitive on the node that
 contains the field. For instance, in order to get the type expression for an
@@ -177,8 +187,9 @@ object declaration:
    Put_Line ("Type expression: " & Obj.F_Type_Expr.Image);
 
 Note that is is always valid to access syntax fields for non-null objects. Some
-fields may contain a null node, for instance the ``Object_Decl.F_Default_Expr``
-field is null for the ``V : T;`` object declaration.
+fields may contain a null node, for instance the
+:ada:ref:`Libadalang.Analysis.Object_Decl.F_Default_Expr` field is null for the
+``V : T;`` object declaration.
 
 .. _ada example program:
 
@@ -265,7 +276,8 @@ Note on API discoverability
 The Ada syntax is rich; as a consequence, there are many node kinds, and each
 have many syntax fields. Short of reading the language grammar, the best way to
 discover the nodes that parsing creates is to let Libadalang parse an example
-and print the resulting tree. This is easily done with the ``Print`` procedure:
+and print the resulting tree. This is easily done with the
+:ada:ref:`Libadalang.Analysis.Ada_Node.Print` procedure:
 
 .. code-block:: ada
 
@@ -325,14 +337,19 @@ Running the above program on the ``pkg.ads`` source file yields:
 
 We can see here that the parse tree for ``pkg.ads`` is made of:
 
-* a ``Compilation_Unit`` node as the root of the tree; that node has children
-  in 3 syntax fields:
-* its ``F_Prelude`` field is an ``Ada_Node_List`` node, that is an empty list
+* a :ada:ref:`Libadalang.Analysis.Compilation_Unit` node as the root of the
+  tree; that node has children in 3 syntax fields:
+* its :ada:ref:`Libadalang.Analysis.Compilation_Unit.F_Prelude` field is an
+  :ada:ref:`Libadalang.Analysis.Ada_Node_List` node, that is an empty list
   (i.e. it has no children itself);
-* its ``F_Body`` field is a ``Library_Item`` node, which has itself other syntax
-  fields (``F_Has_Private`` and ``F_Item``);
-* its ``F_Pragmas`` field is a ``Pragma_Node_List`` that is an empty list;
-* the ``Package_Decl`` node has a null ``F_Aspects`` syntax field.
+* its :ada:ref:`Libadalang.Analysis.Compilation_Unit.F_Body` field is a
+  :ada:ref:`Libadalang.Analysis.Library_Item` node, which has itself other
+  syntax fields (:ada:ref:`Libadalang.Analysis.Library_Item.F_Has_Private` and
+  :ada:ref:`Libadalang.Analysis.Library_Item.F_Item`);
+* its :ada:ref:`Libadalang.Analysis.Compilation_Unit.F_Pragmas` field is a
+  :ada:ref:`Libadalang.Analysis.Pragma_Node_List` that is an empty list;
+* the :ada:ref:`Libadalang.Analysis.Package_Decl` node has a null
+  :ada:ref:`Libadalang.Analysis.Basic_Decl.F_Aspects` syntax field.
 
 
 Follow references
@@ -354,25 +371,25 @@ where? Teaching Libadalang how to do this is done through the use of :ref:`unit
 providers <unit-providers>`.
 
 The default unit provider, i.e. the one that is used if you don't pass anything
-specific to ``Libadalang.Analysis.Create_Context``, uses GPR2 to locate the
-native Ada runtime. For other units, it looks for source files in the current
-directory following the `GNAT naming convention
+specific to :ada:ref:`Libadalang.Analysis.Analysis_Context.Create_Context`,
+uses GPR2 to locate the native Ada runtime. For other units, it looks for
+source files in the current directory following the `GNAT naming convention
 <http://docs.adacore.com/gnat_ugn-docs/html/gnat_ugn/gnat_ugn/the_gnat_compilation_model.html#file-naming-rules>`_.
 To use a specific target or runtime, configure the project-based analysis
 described below.
 
 If the organization of your project is completely custom, you can either
-derive ``Libadalang.Analysis.Unit_Provider_Interface``, implementing the
+derive :ada:ref:`Libadalang.Analysis.Unit_Provider_Interface`, implementing the
 corresponding primitives according to your project rules, or use features from
-the ``Libadalang.Auto_Provider`` package to let Libadalang automatically
+the :ada:ref:`Libadalang.Auto_Provider` package to let Libadalang automatically
 discover your source files.
 
 For a project described by a GPR project file, use
-``Libadalang.Analysis.Create_Context_From_Project`` after loading the project
-tree with ``GPR2``. This creates a project unit provider and configures the
-context using the project's preprocessing settings, configuration pragmas and
-default charset (as specified by ``-gnatW8``). It also loads target information
-when supplied through the ``-gnateT`` compiler switch.
+:ada:ref:`Libadalang.Analysis.Create_Context_From_Project` after loading the
+project tree with ``GPR2``. This creates a project unit provider and configures
+the context using the project's preprocessing settings, configuration pragmas
+and default charset (as specified by ``-gnatW8``). It also loads target
+information when supplied through the ``-gnateT`` compiler switch.
 
 The following snippets use ``GPR2.Options`` and ``GPR2.Project.Tree``: add
 ``with`` clauses for these packages to your program.
@@ -410,14 +427,17 @@ The following snippets use ``GPR2.Options`` and ``GPR2.Project.Tree``: add
 
 .. note::
 
-   ``Create_Context_From_Project`` installs a file reader to handle
-   preprocessing, so the returned context cannot be used for buffer-based
-   parsing or rewriting, even if the project does not require preprocessing.
+   :ada:ref:`Libadalang.Analysis.Create_Context_From_Project` installs a file
+   reader to handle preprocessing, so the returned context cannot be used for
+   buffer-based parsing or rewriting, even if the project does not require
+   preprocessing.
 
 If you manage source loading and analysis settings yourself, you can instead
-use ``Libadalang.Project_Provider.Create_Project_Unit_Provider`` and pass the
-result to ``Create_Context``. A unit provider only handles compilation unit
-lookup: it does not apply the other project settings listed above.
+use :ada:ref:`Libadalang.Project_Provider.Create_Project_Unit_Provider` and
+pass the result to
+:ada:ref:`Libadalang.Analysis.Analysis_Context.Create_Context`. A unit provider
+only handles compilation unit lookup: it does not apply the other project
+settings listed above.
 
 Once this compilation unit lookup matter is solved, all you need to do is to
 call the right properties to get the job done. Let's update the previous little
@@ -496,19 +516,24 @@ entity representing the type of the object declaration.
       return LALCO.Into;
    end Process_Node;
 
-The most interesting part is the call to the ``P_Designated_Type_Decl``
-property. Let's decompose it:
+The most interesting part is the call to the
+:ada:ref:`Libadalang.Analysis.Type_Expr.P_Designated_Type_Decl` property. Let's
+decompose it:
 
-* ``Node.As_Object_Decl`` converts the input ``Ada_Node`` object into an
-  ``Object_Decl`` one. We can do this safely since we checked its kind right
-  before.
+* ``Node.As_Object_Decl`` converts the input
+  :ada:ref:`Libadalang.Analysis.Ada_Node` object into an
+  :ada:ref:`Libadalang.Analysis.Object_Decl` one. We can do this safely since
+  we checked its kind right before.
 
-* The call to ``F_Type_Expr`` (a primitive that is specific to ``Object_Decl``
+* The call to :ada:ref:`Libadalang.Analysis.Object_Decl.F_Type_Expr` (a
+  primitive that is specific to :ada:ref:`Libadalang.Analysis.Object_Decl`
   nodes) retrieves its type expression field (the type for the declared
-  object). The result is a ``Type_Expr`` node.
+  object). The result is a :ada:ref:`Libadalang.Analysis.Type_Expr` node.
 
-* Finally the call to the ``P_Designated_Type_Decl`` property fetches the type
-  declaration corresponding to this type expression: a ``Base_Type_Decl`` node.
+* Finally the call to the
+  :ada:ref:`Libadalang.Analysis.Type_Expr.P_Designated_Type_Decl` property
+  fetches the type declaration corresponding to this type expression: a
+  :ada:ref:`Libadalang.Analysis.Base_Type_Decl` node.
 
 This time, running this updated program on itself will yield something like:
 
@@ -523,14 +548,17 @@ This time, running this updated program on itself will yield something like:
       type is: type Object is tagged private;
    [...]
 
-We have seen here the ``P_Designated_Type_Decl`` property, which resolves
-references to types, but Libadalang offers many more properties to deal with
-name resolution in Ada:
+We have seen here the
+:ada:ref:`Libadalang.Analysis.Type_Expr.P_Designated_Type_Decl` property, which
+resolves references to types, but Libadalang offers many more properties to
+deal with name resolution in Ada:
 
-* ``P_Referenced_Decl`` resolves a ``Name`` node to the declaration it
-  references, much like an IDE when navigating to a definition or declaration.
+* :ada:ref:`Libadalang.Analysis.Name.P_Referenced_Decl` resolves a
+  :ada:ref:`Libadalang.Analysis.Name` node to the declaration it references,
+  much like an IDE when navigating to a definition or declaration.
 
-* ``P_Gnat_Xref`` is similar to ``P_Referenced_Decl`` but returns a defining
+* :ada:ref:`Libadalang.Analysis.Ada_Node.P_Gnat_Xref` is similar to
+  :ada:ref:`Libadalang.Analysis.Name.P_Referenced_Decl` but returns a defining
   name instead of a declaration, following GNAT-style cross-reference
   conventions.
 
@@ -538,10 +566,12 @@ name resolution in Ada:
   navigate between the specification and body that correspond to each other for
   various nodes: subprograms, packages, etc.
 
-* ``P_Expression_Type`` returns the type of an expression.
+* :ada:ref:`Libadalang.Analysis.Expr.P_Expression_Type` returns the type of an
+  expression.
 
-* ``P_Generic_Instantiations`` returns the list of package/subprogram generic
-  instantiations that led to the creation of this node.
+* :ada:ref:`Libadalang.Analysis.Ada_Node.P_Generic_Instantiations` returns the
+  list of package/subprogram generic instantiations that led to the creation of
+  this node.
 
 You can find these and all the other properties documented in your favorite
 language's API reference.
@@ -554,11 +584,13 @@ instance: all references to an object declaration, all types that derive from a
 type ``T``, all calls to a subprogram ``P``, etc.
 
 Libadalang provides several properties to answer such queries:
-``P_Find_All_References``, ``P_Find_All_Derived_Types``, ``P_Find_All_Calls``,
-etc. All these properties have in common that they take as argument the list of
-analysis units in which to look for the references. For instance, in order to
-look for all the references to the ``V`` object declaration in units
-``foo.adb``, ``bar.adb`` and ``foobar.adb``, one may write:
+:ada:ref:`Libadalang.Analysis.Defining_Name.P_Find_All_References`,
+:ada:ref:`Libadalang.Analysis.Base_Type_Decl.P_Find_All_Derived_Types`,
+:ada:ref:`Libadalang.Analysis.Defining_Name.P_Find_All_Calls`, etc. All these
+properties have in common that they take as argument the list of analysis units
+in which to look for the references. For instance, in order to look for all the
+references to the ``V`` object declaration in units ``foo.adb``, ``bar.adb``
+and ``foobar.adb``, one may write:
 
 .. code-block:: ada
 
@@ -577,17 +609,21 @@ look for all the references to the ``V`` object declaration in units
        end loop;
     end;
 
-The first step is to get the ``Defining_Name`` node on which to perform the
-query: in the ``A, B : Integer`` object declaration, for instance, this allows
-one to specifically query all references to ``A``. The second step is to select
-the set of units in which to look for references. The last step is to call the
-``P_Find_All_References`` property and process its results.
+The first step is to get the :ada:ref:`Libadalang.Analysis.Defining_Name` node
+on which to perform the query: in the ``A, B : Integer`` object declaration,
+for instance, this allows one to specifically query all references to ``A``.
+The second step is to select the set of units in which to look for references.
+The last step is to call the
+:ada:ref:`Libadalang.Analysis.Defining_Name.P_Find_All_References` property and
+process its results.
 
-This property returns an array of ``Ref_Result`` values, which contain both:
-``Ref`` (a ``Base_Id`` node), which constitutes the reference to the defining
-name, and ``Kind`` (a ``Ref_Result_Kind`` enumeration value), which gives more
-information about this reference: whether Libadalang successfully managed to
-compute this information, whether it had to do error recovery or completely
+This property returns an array of :ada:ref:`Libadalang.Analysis.Ref_Result`
+values, which contain both: :ada:ref:`Libadalang.Analysis.Ref` (a
+:ada:ref:`Libadalang.Analysis.Name` node), which constitutes the reference to
+the defining name, and :ada:ref:`Libadalang.Analysis.Kind` (a
+:ada:ref:`Libadalang.Common.Ref_Result_Kind` enumeration value), which gives
+more information about this reference: whether Libadalang successfully managed
+to compute this information, whether it had to do error recovery or completely
 failed (for instance due to incorrect analyzed source code).
 
 List of sources in a project
@@ -596,8 +632,8 @@ List of sources in a project
 Even though ``GPR2`` provides facilities to get the list of source files in a
 project, this operation is so common for Libadalang tools that Libadalang
 provides a convenience function to compute such a list:
-``Libadalang.Project_Provider.Source_Files``. This is especially useful to
-compute the analysis units to pass to the ``P_Find_All_*`` properties
+:ada:ref:`Libadalang.Project_Provider.Source_Files`. This is especially useful
+to compute the analysis units to pass to the ``P_Find_All_*`` properties
 (described in the previous section).
 
 This function takes a project tree (``GPR2.Project.Tree.Object``) and a
@@ -633,14 +669,14 @@ Basics
 ------
 
 In order to facilitate the creation of Ada command line applications,
-Libadalang ships an ``App`` generic package (in the ``Libadalang.Helpers``
-unit), that you can simply instantiate in order to create a command line
-application with a lot of common functionality already built-in, so that you
-don't have to reinvent it every time.
+Libadalang ships an :ada:ref:`Libadalang.Helpers.App` generic package (in the
+:ada:ref:`Libadalang.Helpers` unit), that you can simply instantiate in order
+to create a command line application with a lot of common functionality already
+built-in, so that you don't have to reinvent it every time.
 
 The way it works is simple: you instantiate it, providing it several callbacks
-(see below) and call its ``Run`` procedure in your main. It then handles all
-the logistic around your application:
+(see below) and call its :ada:ref:`Libadalang.Helpers.App.Run` procedure in
+your main. It then handles all the logistic around your application:
 
 * parsing command-line arguments,
 * setting up unit providers,
@@ -728,14 +764,16 @@ Then, running the app on a project is as simple as
 Parallelism
 -----------
 
-Even though it is disabled by default, ``App`` has supports for parallelism. If
-the generic instantiation passes ``True`` to the ``Enable_Parallelism`` formal,
-then your application will be able to process several units at the same time.
+Even though it is disabled by default, :ada:ref:`Libadalang.Helpers.App` has
+supports for parallelism. If the generic instantiation passes ``True`` to the
+``Enable_Parallelism`` formal, then your application will be able to process
+several units at the same time.
 
 Most of Libadalang is not thread safe, so how could this possibly work? When
 running the application, pass for instance the ``-j8`` argument to run 8 jobs
-in parallel.  Each job will get its own ``Analysis_Context`` instance, so that
-each job actually deals with thread-local data, avoiding concurrency issues.
+in parallel.  Each job will get its own
+:ada:ref:`Libadalang.Analysis.Analysis_Context` instance, so that each job
+actually deals with thread-local data, avoiding concurrency issues.
 
 Working with parallel job requires special attention, which is why it is
 disabled by default:
@@ -746,7 +784,8 @@ disabled by default:
   the same file) must be protected to avoid mixing line content, counters must
   be protected to avoid ABA problems, etc.
 
-* Since each job creates its own ``Analysis_Context`` instance, each job will
+* Since each job creates its own
+  :ada:ref:`Libadalang.Analysis.Analysis_Context` instance, each job will
   probably parse and run name resolution on the same units (results are not
   shared between contexts). This means that using 8 jobs will not magically
   divide computing time by 8. This also means that in the worst case, using 8

@@ -1,0 +1,8 @@
+driver: unparser
+rule: stmt
+overridings:
+  - snippet:line-wrapping/fill-string-concatenation
+description: |
+  Check the current formatting of a call statement with a positional argument
+  followed by named arguments containing concatenations, using the
+  fill string concatenation snippet.

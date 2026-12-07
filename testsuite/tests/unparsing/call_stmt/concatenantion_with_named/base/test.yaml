@@ -1,0 +1,5 @@
+driver: unparser
+rule: stmt
+description: |
+  Check the current formatting of a call statement with a positional argument
+  followed by named arguments with concatenations.

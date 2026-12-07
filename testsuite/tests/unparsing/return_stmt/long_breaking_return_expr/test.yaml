@@ -1,5 +1,4 @@
 driver: unparser
 rule: return_stmt
 description: |
-  Test the `ReturnStmt` on the line length limit.
-  It is expected that tit breaks after the `return` keyword.
+  Keep the left operand with return and break before the division operator.

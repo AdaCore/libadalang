@@ -1,7 +1,6 @@
 function "<" (Left, Right : Completion_Id) return Boolean is
 begin
-   return
-     Left.Id_Length < Right.Id_Length
+   return Left.Id_Length < Right.Id_Length
      or else
        (Left.Id_Length = Right.Id_Length
         and then

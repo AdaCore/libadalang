@@ -787,11 +787,33 @@
               }
             },
             "breakContents": {
-              "kind": "align",
-              "width": "     ",
-              "contents": {
-                "kind": "recurse_field",
-                "field": "f_arg"
+              "kind": "if",
+              "condition": {
+                "kind": "is_a",
+                "node": "this_node",
+                "pattern": {
+                  "kind": "node",
+                  "type": "AttributeRef",
+                  "members": [
+                    {
+                      "member": "parent",
+                      "pattern": {"kind": "node", "type": "ReturnStmt"}
+                    },
+                    {
+                      "member": "f_prefix",
+                      "pattern": {"kind": "node", "type": "SingleTokNode"}
+                    }
+                  ]
+                }
+              },
+              "then": {
+                "kind": "continuationLineIndent",
+                "contents": {"kind": "recurse_field", "field": "f_arg"}
+              },
+              "else": {
+                "kind": "align",
+                "width": "     ",
+                "contents": {"kind": "recurse_field", "field": "f_arg"}
               }
             }
           }
@@ -799,7 +821,20 @@
       },
       "fields": {
         "f_arg": [
-          "line",
+          {
+            "kind": "if",
+            "condition": {
+              "kind": "is_a",
+              "node": {"kind": "eval_member", "prefix": "this_node", "member": "parent"},
+              "pattern": {"kind": "node", "type": "ReturnStmt"}
+            },
+            "then": {
+              "kind": "ifBreak",
+              "breakContents": ["line", "flushLineBreaks"],
+              "flatContents": ["whitespace", "flushLineBreaks"]
+            },
+            "else": "line"
+          },
           {
             "kind": "group",
             "document": [
@@ -1104,7 +1139,20 @@
                   "contents": {
                     "kind": "group",
                     "document": [
-                      "line",
+                      {
+                        "kind": "if",
+                        "condition": {
+                          "kind": "is_a",
+                          "node": {
+                            "kind": "eval_member",
+                            "prefix": "this_node",
+                            "member": "f_name"
+                          },
+                          "pattern": {"kind": "node", "type": "SingleTokNode"}
+                        },
+                        "then": {"kind": "dedent", "contents": "line"},
+                        "else": "line"
+                      },
                       {
                         "kind": "text",
                         "text": "("
@@ -6497,9 +6545,61 @@
       },
       "fields": {
         "f_return_expr": [
-          "line",
-          "flushLineBreaks",
-          "recurse"
+          {
+            "kind": "if",
+            "condition": {
+              "kind": "is_a",
+              "node": "this_field",
+              "pattern": {
+                "kind": "or",
+                "patterns": [
+                  {"kind": "node", "type": "AttributeRef"},
+                  {"kind": "node", "type": "BinOp"},
+                  {"kind": "node", "type": "CallExpr"},
+                  {"kind": "node", "type": "ConcatOp"},
+                  {"kind": "node", "type": "DottedName"},
+                  {"kind": "node", "type": "MembershipExpr"},
+                  {"kind": "node", "type": "QualExpr"},
+                  {"kind": "node", "type": "UnOp"}
+                ]
+              }
+            },
+            "then": {
+              "kind": "group",
+              "document": {
+                "kind": "ifBreak",
+                "breakContents": ["line", "flushLineBreaks"],
+                "flatContents": ["whitespace", "flushLineBreaks"]
+              }
+            },
+            "else": ["line", "flushLineBreaks"]
+          },
+          {
+            "kind": "match",
+            "node": "this_field",
+            "matchers": [
+              {
+                "pattern": {"kind": "node", "type": "MembershipExpr"},
+                "document": {"kind": "group", "document": "recurse_flatten"}
+              },
+              {
+                "pattern": {
+                  "kind": "or",
+                  "patterns": [
+                    {"kind": "node", "type": "AttributeRef"},
+                    {"kind": "node", "type": "QualExpr"}
+                  ]
+                },
+                "document": {
+                  "kind": "innerRoot",
+                  "contents": "recurse",
+                  "bubbleUpLeadingTrivias": true,
+                  "bubbleUpTrailingTrivias": true
+                }
+              },
+              {"pattern": "*", "document": "recurse"}
+            ]
+          }
         ]
       }
     },

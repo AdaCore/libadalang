@@ -1,0 +1,5 @@
+driver: unparser
+rule: param_assoc
+description: |
+  Check the current formatting of a named parameter association containing
+  a long call expression with named arguments at the default line width.

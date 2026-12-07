@@ -60,7 +60,8 @@ Input code:
   between them.
 
 * ``gnatpp`` also aligns the types of parameter specifications after their
-  modes (``E :    out Float``). |GNATformat| does not.
+  modes (``E :    out Float``). For a snippet that aligns the individual
+  parameter mode keywords and the types, see :ref:`alignment-parameter-modes`.
 
 * In record representation clauses, ``gnatpp`` also aligns the bounds of the
   ranges (``0 ..  7``). |GNATformat| does not.

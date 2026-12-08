@@ -1,0 +1,7 @@
+driver: unparser
+rule: subp_body
+overridings:
+  - tall
+description: |
+  Preserve arithmetic, parenthesized comparisons and conditions used as
+  left operands of Boolean operators when changing nested right operands.

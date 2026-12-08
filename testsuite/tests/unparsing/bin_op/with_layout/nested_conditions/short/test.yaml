@@ -1,0 +1,6 @@
+driver: unparser
+rule: stmt
+overridings:
+  - tall
+description: |
+  Break each operand of short nested Boolean conditions with tall layout.

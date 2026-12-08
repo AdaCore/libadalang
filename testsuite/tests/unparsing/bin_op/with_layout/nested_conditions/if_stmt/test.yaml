@@ -1,0 +1,6 @@
+driver: unparser
+rule: stmt
+overridings:
+  - tall
+description: |
+  Align each Boolean operator with the first operand inside parentheses.

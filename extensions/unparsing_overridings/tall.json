@@ -138,6 +138,204 @@
         "hardline"
       ]
     },
+    "BinOp": {
+      "node": {
+        "kind": "group",
+        "document": [
+          {
+            "kind": "if",
+            "condition": {
+              "kind": "is_a",
+              "node": {
+                "kind": "eval_member",
+                "prefix": "this_node",
+                "member": "f_right"
+              },
+              "pattern": {
+                "kind": "or",
+                "patterns": [
+                  {"kind": "node", "type": "RelationOp"},
+                  {
+                    "kind": "not",
+                    "pattern": {"kind": "node", "type": "BinOp"}
+                  }
+                ]
+              }
+            },
+            "then": {
+              "kind": "recurse_field",
+              "field": "f_left"
+            },
+            "else": {
+              "kind": "group",
+              "document": {
+                "kind": "recurse_field",
+                "field": "f_left"
+              }
+            }
+          },
+          {
+            "kind": "if",
+            "condition": {
+              "kind": "is_a",
+              "node": {
+                "kind": "eval_member",
+                "prefix": "this_node",
+                "member": "f_op"
+              },
+              "pattern": {
+                "kind": "or",
+                "patterns": [
+                  {"kind": "node", "type": "OpAnd"},
+                  {"kind": "node", "type": "OpAndThen"},
+                  {"kind": "node", "type": "OpOr"},
+                  {"kind": "node", "type": "OpOrElse"},
+                  {"kind": "node", "type": "OpXor"}
+                ]
+              }
+            },
+            "then": [
+              "hardlineWithoutBreakParent",
+              {
+                "kind": "if",
+                "condition": {
+                  "kind": "is_a",
+                  "node": {
+                    "kind": "eval_member",
+                    "prefix": "this_node",
+                    "member": "parent"
+                  },
+                  "pattern": {
+                    "kind": "or",
+                    "patterns": [
+                      {
+                        "kind": "node",
+                        "type": "BinOp",
+                        "members": [
+                          {
+                            "member": "f_op",
+                            "pattern": {
+                              "kind": "or",
+                              "patterns": [
+                                {"kind": "node", "type": "OpAnd"},
+                                {"kind": "node", "type": "OpAndThen"},
+                                {"kind": "node", "type": "OpOr"},
+                                {"kind": "node", "type": "OpOrElse"},
+                                {"kind": "node", "type": "OpXor"}
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "node",
+                        "type": "ParenExpr",
+                        "members": [
+                          {
+                            "member": "parent",
+                            "pattern": {
+                              "kind": "node",
+                              "type": "BinOp",
+                              "members": [
+                                {
+                                  "member": "f_op",
+                                  "pattern": {
+                                    "kind": "or",
+                                    "patterns": [
+                                      {"kind": "node", "type": "OpAnd"},
+                                      {"kind": "node", "type": "OpAndThen"},
+                                      {"kind": "node", "type": "OpOr"},
+                                      {"kind": "node", "type": "OpOrElse"},
+                                      {"kind": "node", "type": "OpXor"}
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "then": [],
+                "else": "breakParent"
+              }
+            ],
+            "else": "line"
+          },
+          "flushLineBreaks",
+          {
+            "kind": "group",
+            "document": [
+              {
+                "kind": "continuationLineIndent",
+                "contents": [
+                  {
+                    "kind": "recurse_field",
+                    "field": "f_op"
+                  },
+                  {
+                    "kind": "if",
+                    "condition": {
+                      "kind": "is_a",
+                      "node": {
+                        "kind": "eval_member",
+                        "prefix": "this_node",
+                        "member": "f_op"
+                      },
+                      "pattern": {
+                        "kind": "or",
+                        "patterns": [
+                          {"kind": "node", "type": "OpPlus"},
+                          {"kind": "node", "type": "OpMinus"},
+                          {"kind": "node", "type": "OpMult"},
+                          {"kind": "node", "type": "OpDiv"},
+                          {"kind": "node", "type": "OpEq"},
+                          {"kind": "node", "type": "OpGt"},
+                          {"kind": "node", "type": "OpLt"}
+                        ]
+                      }
+                    },
+                    "then": [
+                      "whitespace",
+                      "flushLineBreaks"
+                    ],
+                    "else": "line"
+                  },
+                  {
+                    "kind": "group",
+                    "document": {
+                      "kind": "innerRoot",
+                      "contents": {
+                        "kind": "recurse_field",
+                        "field": "f_right"
+                      },
+                      "bubbleUpLeadingTrivias": true,
+                      "bubbleUpTrailingTrivias": true
+                    }
+                  }
+                ],
+                "bubbleUpLeadingTrivias": true,
+                "bubbleUpTrailingTrivias": true
+              }
+            ]
+          }
+        ]
+      },
+      "fields": {
+        "f_left": {
+          "kind": "if",
+          "condition": {
+            "kind": "is_a",
+            "node": "this_field",
+            "pattern": {"kind": "node", "type": "BinOp"}
+          },
+          "then": "recurse_flatten",
+          "else": "recurse"
+        }
+      }
+    },
     "ConcatOperandList": {
       "sep": [
         "hardline",
@@ -686,6 +884,86 @@
               ]
             }
           ]
+        }
+      }
+    },
+    "ParenExpr": {
+      "node": {
+        "kind": "group",
+        "document": {
+          "kind": "align",
+          "width": " ",
+          "contents": [
+            {
+              "kind": "text",
+              "text": "("
+            },
+            {
+              "kind": "innerRoot",
+              "contents": [
+                "flushLineBreaks",
+                {
+                  "kind": "recurse_field",
+                  "field": "f_expr"
+                }
+              ],
+              "bubbleUpLeadingTrivias": true,
+              "bubbleUpTrailingTrivias": true
+            },
+            {
+              "kind": "if",
+              "condition": {
+                "kind": "is_a",
+                "node": {
+                  "kind": "eval_member",
+                  "prefix": "this_node",
+                  "member": "f_expr"
+                },
+                "pattern": {
+                  "kind": "node",
+                  "type": "BinOp",
+                  "members": [
+                    {
+                      "member": "f_op",
+                      "pattern": {
+                        "kind": "or",
+                        "patterns": [
+                          {"kind": "node", "type": "OpAnd"},
+                          {"kind": "node", "type": "OpAndThen"},
+                          {"kind": "node", "type": "OpOr"},
+                          {"kind": "node", "type": "OpOrElse"},
+                          {"kind": "node", "type": "OpXor"}
+                        ]
+                      }
+                    }
+                  ]
+                }
+              },
+              "then": {
+                "kind": "dedent",
+                "contents": {
+                  "kind": "fill",
+                  "document": [
+                    {
+                      "kind": "group",
+                      "document": []
+                    },
+                    "softline",
+                    {
+                      "kind": "text",
+                      "text": ")"
+                    }
+                  ]
+                }
+              },
+              "else": {
+                "kind": "text",
+                "text": ")"
+              }
+            }
+          ],
+          "bubbleUpLeadingTrivias": true,
+          "bubbleUpTrailingTrivias": true
         }
       }
     },

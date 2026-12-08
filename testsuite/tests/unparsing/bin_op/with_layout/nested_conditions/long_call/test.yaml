@@ -1,0 +1,7 @@
+driver: unparser
+rule: stmt
+overridings:
+  - tall
+description: |
+  Break after a logical operator before a long parenthesized condition,
+  while aligning the operators inside it with its first operand.

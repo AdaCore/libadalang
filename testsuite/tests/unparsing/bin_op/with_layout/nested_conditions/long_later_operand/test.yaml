@@ -1,0 +1,19 @@
+driver: unparser
+rule: stmt
+overridings:
+  - tall
+description: |
+  Known edge case: a short first operand lets a parenthesized condition stay
+  attached to the preceding logical operator, but a later long operand can
+  exceed the line width after alignment. Here, the 68-character identifier
+  receives 14 spaces of indentation, producing 82 columns at a limit of 79.
+
+  The expected output shows the desired selective fallback: break before
+  the opening parenthesis only when the resulting nested formatting would
+  otherwise exceed the width. Operators inside the parentheses still align
+  with the first operand.
+
+  This fallback cannot be implemented by the current configuration rules due
+  to an engine limitation.
+control:
+  - [XFAIL, "True", "Later nested operand exceeds the line width: eng/ide/gnatformat#252"]

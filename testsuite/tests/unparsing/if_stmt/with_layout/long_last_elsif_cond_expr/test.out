@@ -1,4 +1,6 @@
-if Subp.P_Is_Ghost_Code or else Is_Function_With_Ghost_Return (Subp) then
+if Subp.P_Is_Ghost_Code
+  or else Is_Function_With_Ghost_Return (Subp)
+then
    return Non_Fuzzable_Subprogram'
             (Declaration => Subp.As_Basic_Decl,
              Reason      =>

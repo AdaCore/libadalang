@@ -16,4 +16,6 @@ description: |
   This fallback cannot be implemented by the current configuration rules due
   to an engine limitation.
 control:
-  - [XFAIL, "True", "Later nested operand exceeds the line width: eng/ide/gnatformat#252"]
+  - [XFAIL,
+     "True",
+     "Later nested operand exceeds the line width: eng/ide/gnatformat#252"]

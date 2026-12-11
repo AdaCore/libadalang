@@ -1,0 +1,6 @@
+driver: unparser
+rule: stmt
+overridings:
+  - tall
+description: |
+  Format a nested Boolean loop condition with tall layout.

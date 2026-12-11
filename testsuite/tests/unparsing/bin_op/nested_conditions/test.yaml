@@ -1,0 +1,5 @@
+driver: unparser
+rule: stmt
+description: |
+  Preserve the default layout of nested Boolean conditions independently
+  from the tall-layout grouping rules.

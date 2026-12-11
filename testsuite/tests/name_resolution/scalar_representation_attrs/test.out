@@ -1,0 +1,245 @@
+Analyzing test.adb
+##################
+
+Resolving xrefs for node <ObjectDecl ["Emax"] test.adb:15:4-15:42>
+******************************************************************
+
+Expr: <Id "Integer" test.adb:15:20-15:27>
+  references:    <DefiningName "Integer" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:15:31-15:41>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "Float" test.adb:15:31-15:36>
+  references:    <DefiningName "Float" in Standard>
+  type:          <ConcreteTypeDecl ["Float"] in Standard>
+  expected type: None
+Expr: <Id "Emax" test.adb:15:37-15:41>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Safe_Emax"] test.adb:18:4-18:50>
+***********************************************************************
+
+Expr: <Id "Count" test.adb:18:25-18:30>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:18:34-18:49>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+Expr: <Id "Float" test.adb:18:34-18:39>
+  references:    <DefiningName "Float" in Standard>
+  type:          <ConcreteTypeDecl ["Float"] in Standard>
+  expected type: None
+Expr: <Id "Safe_Emax" test.adb:18:40-18:49>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Machine_Size"] test.adb:21:4-21:56>
+**************************************************************************
+
+Expr: <Id "Count" test.adb:21:28-21:33>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:21:37-21:55>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+Expr: <Id "Count" test.adb:21:37-21:42>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <Id "Machine_Size" test.adb:21:43-21:55>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Wide_Width"] test.adb:24:4-24:58>
+************************************************************************
+
+Expr: <Id "Integer" test.adb:24:26-24:33>
+  references:    <DefiningName "Integer" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:24:37-24:57>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "Character" test.adb:24:37-24:46>
+  references:    <DefiningName "Character" in Standard>
+  type:          <ConcreteTypeDecl ["Character"] in Standard>
+  expected type: None
+Expr: <Id "Wide_Width" test.adb:24:47-24:57>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Wide_Wide_Width"] test.adb:27:4-27:66>
+*****************************************************************************
+
+Expr: <Id "Count" test.adb:27:31-27:36>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:27:40-27:65>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+Expr: <Id "Character" test.adb:27:40-27:49>
+  references:    <DefiningName "Character" in Standard>
+  type:          <ConcreteTypeDecl ["Character"] in Standard>
+  expected type: None
+Expr: <Id "Wide_Wide_Width" test.adb:27:50-27:65>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Bit"] test.adb:30:4-30:34>
+*****************************************************************
+
+Expr: <Id "Count" test.adb:30:19-30:24>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:30:28-30:33>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+Expr: <Id "X" test.adb:30:28-30:29>
+  references:    <DefiningName "X" test.adb:9:4-9:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Bit" test.adb:30:30-30:33>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Bit_Position"] test.adb:33:4-33:58>
+**************************************************************************
+
+Expr: <Id "Count" test.adb:33:28-33:33>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:33:37-33:57>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+Expr: <DottedName test.adb:33:37-33:44>
+  references:    <DefiningName "Field" test.adb:6:7-6:12>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "R" test.adb:33:37-33:38>
+  references:    <DefiningName "R" test.adb:10:4-10:5>
+  type:          <ConcreteTypeDecl ["Rec"] test.adb:5:4-7:15>
+  expected type: <ConcreteTypeDecl ["Rec"] test.adb:5:4-7:15>
+Expr: <Id "Field" test.adb:33:39-33:44>
+  references:    <DefiningName "Field" test.adb:6:7-6:12>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Bit_Position" test.adb:33:45-33:57>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Atomic_Always_Lock_Free"] test.adb:36:4-37:38>
+*************************************************************************************
+
+Expr: <Id "Boolean" test.adb:36:39-36:46>
+  references:    <DefiningName "Boolean" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:37:6-37:37>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Integer" test.adb:37:6-37:13>
+  references:    <DefiningName "Integer" in Standard>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Atomic_Always_Lock_Free" test.adb:37:14-37:37>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Unsigned_Base_Range"] test.adb:40:4-40:74>
+*********************************************************************************
+
+Expr: <Id "Boolean" test.adb:40:35-40:42>
+  references:    <DefiningName "Boolean" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:40:46-40:73>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Integer" test.adb:40:46-40:53>
+  references:    <DefiningName "Integer" in Standard>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Unsigned_Base_Range" test.adb:40:54-40:73>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Pool_Address"] test.adb:43:4-43:61>
+**************************************************************************
+
+Expr: <DottedName test.adb:43:28-43:42>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <Id "System" test.adb:43:28-43:34>
+  references:    <DefiningName "System" system.ads:37:9-37:15>
+  type:          None
+  expected type: None
+Expr: <Id "Address" test.adb:43:35-43:42>
+  references:    <DefiningName "Address" system.ads:67:9-67:16>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:43:46-43:60>
+  references:    None
+  type:          <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+  expected type: <ConcreteTypeDecl ["Address"] system.ads:67:4-68:38>
+Expr: <Id "X" test.adb:43:46-43:47>
+  references:    <DefiningName "X" test.adb:9:4-9:5>
+  type:          <ConcreteTypeDecl ["Integer"] in Standard>
+  expected type: None
+Expr: <Id "Pool_Address" test.adb:43:48-43:60>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <CallStmt test.adb:46:4-46:36>
+*******************************************************
+
+Expr: <CallExpr test.adb:46:4-46:35>
+  references:    <DefiningName "Imported" test.adb:12:14-12:22>
+  type:          None
+  expected type: None
+Expr: <Id "Imported" test.adb:46:4-46:12>
+  references:    <DefiningName "Imported" test.adb:12:14-12:22>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:46:14-46:34>
+  references:    None
+  type:          <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+  expected type: <ConcreteTypeDecl ["Count"] test.adb:4:4-4:30>
+Expr: <Id "Count" test.adb:46:14-46:19>
+  references:    <DefiningName "Count" test.adb:4:9-4:14>
+  type:          None
+  expected type: None
+Expr: <Id "Null_Parameter" test.adb:46:20-46:34>
+  references:    None
+  type:          None
+  expected type: None
+
+
+Done.

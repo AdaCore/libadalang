@@ -4545,6 +4545,24 @@ class SyntheticBinarySpec: BaseSubpSpec {
         ]
 }
 
+|" Synthetic subprogram specification for parameterless functions.
+@synthetic
+class SyntheticParameterlessSpec: BaseSubpSpec {
+    subp_symbol: Symbol
+    @parse_field
+    return_type_expr: SyntheticTypeExpr
+
+    fun name(): Entity[DefiningName] =
+        node.synthesize_defining_name(node.subp_symbol).as_entity
+
+    fun returns(): Entity[TypeExpr] = self.return_type_expr
+
+    fun corresponding_actual(): Entity[BaseFormalParamHolder] = self
+
+    fun abstract_formal_params(): Array[Entity[BaseFormalParamDecl]] =
+        null[Array[Entity[BaseFormalParamDecl]]]
+}
+
 |" Synthetic subprogram specification for unary operators.
 @synthetic
 class SyntheticUnarySpec: BaseSubpSpec {
@@ -8005,6 +8023,7 @@ class BaseTypeDecl: BasicDecl {
             elif attr_name == s"asm_input" then repo.asm_input
             elif attr_name == s"asm_output" then repo.asm_output
             elif attr_name == s"to_address" then repo.to_address
+            elif attr_name == s"ref" then repo.ref_attr
             elif attr_name == s"model" then repo.model
             else null[BasicSubpDecl];
 
@@ -17614,6 +17633,11 @@ class Name: Expr {
     |" is not a prefix call.
     fun call_prefix(): Entity[Expr] =
         if not self.is_call() then null[Entity[Expr]]
+        # These attributes do not take their prefix as an implicit actual
+        elif self.as[AttributeRef].do((ar) =>
+            ar.attribute.name_is(s"Img")
+        )
+        then null[Entity[Expr]]
         elif self.is_dot_call() or self is AttributeRef
         then match self.as[CallExpr].do((ce) => ce.name) or? self {
             case dn: DottedName => dn.prefix
@@ -18555,6 +18579,16 @@ class AttributeRef: Name {
             | s"Unchecked_Access"
             | s"Unrestricted_Access"
 
+    |" Whether this attribute is used as a subprogram name rather than a call.
+    fun is_subprogram_name_context(): Bool =
+        self.parent is FormalSubpDecl
+        or self.parent.as[RenamingClause]?.parent is SubpRenamingDecl
+        or self.parent.as[AttributeRef].do((ar) => ar.is_access_attr())
+        or self.parent.as[ParamAssoc].do((assoc) =>
+            assoc.parent.parent is GenericInstantiation
+            and assoc.get_params().at(0)?.basic_decl() is FormalSubpDecl
+        )
+
     @with_dynvars(env, origin, no_visibility=false)
     fun designated_env(): LexicalEnv =
         if
@@ -18584,12 +18618,20 @@ class AttributeRef: Name {
             .env_elements_impl()
         else null[Array[Entity[AdaNode]]]
 
-    |" Return the subprogram declaration referred by this attribute name,
-    |" assuming its prefix denotes a type.
+    |" Return the subprogram declaration referred by this attribute name.
+    |" Except for Img, its prefix must denote a type.
     fun attribute_subprogram(): Entity[BasicDecl] =
-        self.prefix.name_designated_type()?.attribute_subprogram(
-            self.attribute.name_symbol()
-        )
+        if self.attribute.name_is(s"Img")
+        then
+            # For Img we do not keep track of the prefix and use
+            # std_string_type intentionally. See the documentation of
+            # ``TypeAttributesRepository.img`` for more details.
+            node.std_string_type().node.attributes_repo.img
+            .as_entity.as[BasicDecl]
+        else
+            self.prefix.name_designated_type()?.attribute_subprogram(
+                self.attribute.name_symbol()
+            )
 
     @with_dynvars(env, origin, entry_point)
     fun xref_equation(): Equation = {
@@ -18637,6 +18679,7 @@ class AttributeRef: Name {
                 | s"Put_Image"
                 | s"Asm_Input"
                 | s"Asm_Output"
+                | s"Ref"
                 | s"Model"
                 | s"Round" then self.attribute_subprogram_equation()
         elif rel_name in s"Size" | s"VADS_Size" then self.size_equation()
@@ -18645,6 +18688,7 @@ class AttributeRef: Name {
                 | s"Max_Alignment_For_Allocation"
                 | s"Aft"
                 | s"Object_Size"
+                | s"Machine_Size"
                 | s"Value_Size"
                 | s"Storage_Size"
                 | s"Scale" then self.subtype_attr_equation()
@@ -18659,10 +18703,14 @@ class AttributeRef: Name {
         elif rel_name == s"Wide_Wide_Image"
         then self.image_equation(node.std_wide_wide_string_type())
         elif rel_name == s"Enum_Rep" then self.enum_rep_equation()
-        elif rel_name in s"Invalid_Value" | s"First_Valid" | s"Last_Valid"
+        elif
+            rel_name in s"Invalid_Value"
+                | s"First_Valid"
+                | s"Last_Valid"
+                | s"Null_Parameter"
         then self.self_type_equation()
         elif rel_name == s"Identity" then self.identity_equation()
-        elif rel_name in s"Address" | s"Code_Address"
+        elif rel_name in s"Address" | s"Code_Address" | s"Pool_Address"
         then self.address_equation()
         elif
             rel_name in s"Small"
@@ -18699,6 +18747,8 @@ class AttributeRef: Name {
                 | s"Signed_Zeros"
                 | s"Fast_Math"
                 | s"Passed_By_Reference"
+                | s"Atomic_Always_Lock_Free"
+                | s"Unsigned_Base_Range"
         then
             self.prefix.sub_equation() %and node.type_var() <- node.bool_type()
         # Enabled's prefix is a check name, not a source entity. Only its
@@ -18715,8 +18765,12 @@ class AttributeRef: Name {
             )
         elif
             rel_name in s"Width"
+                | s"Wide_Width"
+                | s"Wide_Wide_Width"
                 | s"Component_Size"
                 | s"Position"
+                | s"Bit"
+                | s"Bit_Position"
                 | s"Mantissa"
                 | s"Model_Mantissa"
                 | s"Machine_Mantissa"
@@ -18743,16 +18797,31 @@ class AttributeRef: Name {
                 | s"Small_Denominator"
                 | s"Machine_Emin"
                 | s"Machine_Emax"
+                | s"Emax"
+                | s"Safe_Emax"
                 | s"Model_Emin"
         then
             self.prefix.sub_equation()
             %and node.universal_int_bind(node.type_var())
-        elif rel_name in s"External_Tag" | s"Type_Key"
+        elif
+            rel_name in s"External_Tag"
+                | s"Type_Key"
+                | s"Universal_Literal_String"
         then
             self.prefix.sub_equation()
             %and node.type_var() <- node.std_string_type()
-        elif rel_name == s"Target_Name"
+        elif rel_name in s"Target_Name" | s"Compiler_Version"
         then node.type_var() <- node.std_string_type()
+        elif rel_name in s"Version" | s"Body_Version"
+        then self.version_equation()
+        elif rel_name == s"Elaborated"
+        then
+            self.prefix.xref_no_overloading()
+            %and node.type_var() <- node.bool_type()
+        elif rel_name == s"Partition_ID"
+        then
+            self.prefix.xref_no_overloading()
+            %and node.universal_int_bind(node.type_var())
         elif rel_name == s"Storage_Pool" then self.storage_pool_equation()
         elif
             rel_name in s"Bit_Order"
@@ -18802,6 +18871,21 @@ class AttributeRef: Name {
     fun attribute_subprogram_equation(): Equation =
         self.prefix.xref_type_equation()
         %and node.ref_var() <- self.attribute_subprogram()
+        %and AdaNode.is_not_null%(node.ref_var())
+
+    |" Equation for the Version and Body_Version attributes.
+    @with_dynvars(env, origin, entry_point)
+    fun version_equation(): Equation =
+        # The prefix denotes a program unit, including subprograms that
+        # require parameters, so resolve it without calling it.
+        self.prefix.xref_no_overloading()
+        %and node.type_var() <- self.get_unit_root_decl(
+            [s"System", s"Version_Control"],
+            AnalysisUnitKind.unit_specification
+        )
+        ?.children_env
+        .get_first(s"Version_String", lookup=LookupKind.flat)
+        .as[BaseTypeDecl]
 
     |" Implementation of the Type_Class attribute, provided for compatibility
     |" with DEC 83.
@@ -18960,6 +19044,7 @@ class AttributeRef: Name {
     fun img_equation(str_type: Entity[AdaNode]): Equation =
         # Prefix is an expression, bind prefix's ref var to it
         self.prefix.xref_equation()
+        %and node.ref_var() <- self.attribute_subprogram()
         # Type of self is String
         %and node.type_var() <- str_type
 
@@ -19237,6 +19322,14 @@ class AttributeRef: Name {
         then
             self.prefix.expression_type().do(
                 (typ) => typ.attribute_subprogram(rel_name).subp_spec_or_null()
+            )
+        elif rel_name == s"Img"
+        then
+            if self.is_subprogram_name_context()
+            then null[Entity[BaseFormalParamHolder]]
+            else self.referenced_decl().do((decl) =>
+                if decl.is_paramless() then decl.subp_spec_or_null()
+                else null[Entity[BaseSubpSpec]]
             )
         else null[Entity[BaseFormalParamHolder]]
     }
@@ -24289,6 +24382,23 @@ class TaskDef: AdaNode {
 class TypeAttributesRepository: AdaNode {
     base_type: BaseTypeDecl
 
+    |" Img denotes a parameterless function returning String, even though
+    |" the value to convert is supplied by its attribute prefix. Share this
+    |" declaration rather than adding a lazy field to every AttributeRef for
+    |" this uncommon use. Consequently, X'Img and Y'Img reference the same
+    |" function: the value to convert is identified only by the prefix of the
+    |" original AttributeRef, not by this declaration.
+    @lazy
+    img: BasicSubpDecl =
+        SyntheticSubpDecl.builder(
+            spec=SyntheticParameterlessSpec.builder(
+                subp_symbol=s"Img",
+                return_type_expr=SyntheticTypeExpr.builder(
+                    target_type=node.std_string_type()
+                )
+            )
+        ).build(parent=node.base_type)
+
     @lazy
     base_type_expr: NodeBuilder[SyntheticTypeExpr] =
         SyntheticTypeExpr.builder(target_type=node.base_type.as_bare_entity)
@@ -24900,6 +25010,19 @@ class TypeAttributesRepository: AdaNode {
                 subp_symbol=s"To_Address",
                 right_param=node.universal_int_param,
                 return_type_expr=node.base_type_expr
+            )
+        )
+        .build(parent=node.base_type)
+
+    @lazy
+    ref_attr: BasicSubpDecl =
+        SyntheticSubpDecl.builder(
+            spec=SyntheticUnarySpec.builder(
+                subp_symbol=s"Ref",
+                right_param=node.universal_int_param,
+                return_type_expr=SyntheticTypeExpr.builder(
+                    target_type=node.system_address_type()
+                )
             )
         )
         .build(parent=node.base_type)

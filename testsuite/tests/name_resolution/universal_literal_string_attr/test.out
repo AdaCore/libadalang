@@ -1,0 +1,45 @@
+Analyzing test.adb
+##################
+
+Resolving xrefs for node <ObjectDecl ["Int_Literal"] test.adb:5:4-5:73>
+***********************************************************************
+
+Expr: <Id "String" test.adb:5:27-5:33>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:5:37-5:72>
+  references:    None
+  type:          <ConcreteTypeDecl ["String"] in Standard>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <Id "Int_Number" test.adb:5:37-5:47>
+  references:    <DefiningName "Int_Number" test.adb:2:4-2:14>
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: None
+Expr: <Id "Universal_Literal_String" test.adb:5:48-5:72>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Real_Literal"] test.adb:8:4-8:75>
+************************************************************************
+
+Expr: <Id "String" test.adb:8:28-8:34>
+  references:    <DefiningName "String" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:8:38-8:74>
+  references:    None
+  type:          <ConcreteTypeDecl ["String"] in Standard>
+  expected type: <ConcreteTypeDecl ["String"] in Standard>
+Expr: <Id "Real_Number" test.adb:8:38-8:49>
+  references:    <DefiningName "Real_Number" test.adb:3:4-3:15>
+  type:          <ConcreteTypeDecl ["Universal_Real_Type_"] in Standard>
+  expected type: None
+Expr: <Id "Universal_Literal_String" test.adb:8:50-8:74>
+  references:    None
+  type:          None
+  expected type: None
+
+
+Done.

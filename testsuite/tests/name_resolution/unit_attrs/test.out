@@ -1,0 +1,73 @@
+Analyzing test.adb
+##################
+
+Resolving xrefs for node <ObjectDecl ["Package_Elaborated"] test.adb:4:4-4:68>
+******************************************************************************
+
+Expr: <Id "Boolean" test.adb:4:34-4:41>
+  references:    <DefiningName "Boolean" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:4:45-4:67>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <DottedName test.adb:4:45-4:56>
+  references:    <DefiningName "Ada.Streams" a-stream.ads:36:9-36:20>
+  type:          None
+  expected type: None
+Expr: <Id "Ada" test.adb:4:45-4:48>
+  references:    <DefiningName "Ada" ada.ads:18:9-18:12>
+  type:          None
+  expected type: None
+Expr: <Id "Streams" test.adb:4:49-4:56>
+  references:    <DefiningName "Ada.Streams" a-stream.ads:36:9-36:20>
+  type:          None
+  expected type: None
+Expr: <Id "Elaborated" test.adb:4:57-4:67>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Procedure_Elaborated"] test.adb:8:4-8:63>
+********************************************************************************
+
+Expr: <Id "Boolean" test.adb:8:36-8:43>
+  references:    <DefiningName "Boolean" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:8:47-8:62>
+  references:    None
+  type:          <ConcreteTypeDecl ["Boolean"] in Standard>
+  expected type: <ConcreteTypeDecl ["Boolean"] in Standard>
+Expr: <Id "Test" test.adb:8:47-8:51>
+  references:    <DefiningName "Test" test.adb:3:11-3:15>
+  type:          None
+  expected type: None
+Expr: <Id "Elaborated" test.adb:8:52-8:62>
+  references:    None
+  type:          None
+  expected type: None
+
+Resolving xrefs for node <ObjectDecl ["Partition_ID"] test.adb:11:4-11:57>
+**************************************************************************
+
+Expr: <Id "Integer" test.adb:11:28-11:35>
+  references:    <DefiningName "Integer" in Standard>
+  type:          None
+  expected type: None
+Expr: <AttributeRef test.adb:11:39-11:56>
+  references:    None
+  type:          <ConcreteTypeDecl ["Universal_Int_Type_"] in Standard>
+  expected type: <ConcreteTypeDecl ["Integer"] in Standard>
+Expr: <Id "Test" test.adb:11:39-11:43>
+  references:    <DefiningName "Test" test.adb:3:11-3:15>
+  type:          None
+  expected type: None
+Expr: <Id "Partition_ID" test.adb:11:44-11:56>
+  references:    None
+  type:          None
+  expected type: None
+
+
+Done.
